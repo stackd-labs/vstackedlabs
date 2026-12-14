@@ -33,10 +33,12 @@ const nextConfig: NextConfig = {
       ...REMOVED_ROUTES.map((source) => ({ source, destination: '/', permanent: false })),
       // Short links to lead magnets (the homepage section and /api/launch-guide are unchanged).
       // /check is the 8-Check Self-Audit (stackd-lead-magnets PR #2).
+      // /founding is What a Free Look Finds (stackd-lead-magnets PR #3).
       ...(LEAD_MAGNETS_LIVE
         ? [
             { source: '/launch-guide', destination: '/resources/launch-guide', permanent: false },
             { source: '/check', destination: '/resources/check', permanent: false },
+            { source: '/founding', destination: '/resources/founding', permanent: false },
           ]
         : []),
     ]
