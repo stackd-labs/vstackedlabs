@@ -16,9 +16,15 @@ const nextConfig: NextConfig = {
   // The gated launch guide PDF is read from private/ at request time; ship it with that route.
   outputFileTracingIncludes: {
     '/api/launch-guide': ['./private/launch-guide.pdf'],
+    // Free resources (app/resources): gated PDFs are read from private/ by the download route.
+    '/resources/api/lead-magnets/download': ['./private/before-you-launch.pdf'],
   },
   async redirects() {
     return [
+      // Short links to the free resources.
+      { source: '/launch-guide', destination: '/resources/launch-guide', permanent: false },
+      { source: '/check', destination: '/resources/check', permanent: false },
+      { source: '/founding', destination: '/resources/founding', permanent: false },
       { source: '/work', destination: '/', permanent: false },
       // The guide used to be a public file; it is gated behind the signup form now.
       { source: '/Stackd-Before-You-Launch-Checklist.pdf', destination: '/#launch-guide', permanent: false },
