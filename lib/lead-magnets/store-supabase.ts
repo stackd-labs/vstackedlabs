@@ -72,6 +72,18 @@ export function createSupabaseStore(): Store | null {
       if (error) fail('subscriber update', error)
     },
 
+    async claimWelcomeResend(id, nowIso, lastBeforeIso) {
+      const { data, error } = await db
+        .from(SUBSCRIBERS)
+        .update({ welcome_last_sent_at: nowIso })
+        .eq('id', id)
+        .is('unsubscribed_at', null)
+        .or(`welcome_last_sent_at.is.null,welcome_last_sent_at.lte."${lastBeforeIso}"`)
+        .select('id')
+      if (error) fail('claim welcome resend', error)
+      return ((data as unknown[]) ?? []).length > 0
+    },
+
     async insertSends(rows: NewSend[]) {
       if (!rows.length) return
       const { error } = await db.from(SENDS).upsert(rows, { onConflict: 'subscriber_id,step', ignoreDuplicates: true })

@@ -287,15 +287,19 @@ async function resendWelcome(deps: Deps, magnet: LeadMagnetConfig, sub: Subscrib
   }
   // Asked again recently: the first one is on its way. Don't let the form become a mail cannon.
   // A retaken quiz gets a much shorter wait: they want the new report (see the caps above).
+  // The check and the timestamp are one database step, so parallel requests can't all get through.
   const wait = newResult ? NEW_RESULT_RESEND_FLOOR_MS : WELCOME_RESEND_COOLDOWN_MS
   if (now.getTime() - last < wait) return { kind: 'repeat', emailed: true }
+  const lastBefore = new Date(now.getTime() - wait).toISOString()
+  if (!(await deps.store.claimWelcomeResend(sub.id, now.toISOString(), lastBefore))) return { kind: 'repeat', emailed: true }
   try {
     await sendStep(deps, magnet, sub, magnet.steps[0])
-    await deps.store.updateSubscriber(sub.id, { welcome_last_sent_at: now.toISOString() })
     console.log(`[lead-magnets] ${magnet.slug}: repeat signup, email 1 resent`)
     return { kind: 'repeat', emailed: true }
   } catch (e) {
     console.error(`[lead-magnets] ${magnet.slug}: email 1 resend failed: ${errText(e)}`)
+    // Nothing went out: give the slot back so they can try again.
+    await deps.store.updateSubscriber(sub.id, { welcome_last_sent_at: sub.welcome_last_sent_at }).catch(() => {})
     return { kind: 'repeat', emailed: false }
   }
 }

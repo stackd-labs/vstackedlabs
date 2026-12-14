@@ -67,3 +67,11 @@ test('an unsubscribed address gets nothing more, and the visitor sees the usual 
   assert.deepEqual(await signup(deps, input('ip-2')), { kind: 'repeat', emailed: true })
   assert.equal(sent.length, 1)
 })
+
+test('repeat signups sent at the same moment resend email 1 only once', async () => {
+  await signup(deps, input())
+  clock = new Date(clock.getTime() + 7 * HOUR)
+  const out = await Promise.all([1, 2, 3, 4, 5].map((n) => signup(deps, input(`ip-${n + 1}`))))
+  assert.ok(out.every((o) => o.kind === 'repeat'))
+  assert.equal(sent.length, 2, 'email 1 plus exactly one resend')
+})

@@ -89,6 +89,12 @@ export interface Store {
   /** Returns null when (email, lead_magnet) already exists (a double-click race). */
   insertSubscriber(row: NewSubscriber): Promise<Subscriber | null>
   updateSubscriber(id: string, patch: Partial<Subscriber>): Promise<void>
+  /**
+   * Sets welcome_last_sent_at to nowIso in one step, only if the subscriber hasn't unsubscribed and
+   * email 1 was last sent at or before lastBeforeIso (or never). True if this call got the slot, false if another
+   * request did (so parallel repeat signups can't all send).
+   */
+  claimWelcomeResend(id: string, nowIso: string, lastBeforeIso: string): Promise<boolean>
   /** Inserts steps; a (subscriber_id, step) that already exists is left alone. */
   insertSends(rows: NewSend[]): Promise<void>
   getSend(subscriberId: string, step: number): Promise<SendRow | null>

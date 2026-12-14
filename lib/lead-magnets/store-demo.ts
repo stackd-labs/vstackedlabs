@@ -81,6 +81,14 @@ export function createDemoStore(dir: string = DEMO_DIR): Store {
         if (s) Object.assign(s, patch)
       })
     },
+    async claimWelcomeResend(id, nowIso, lastBeforeIso) {
+      return tx((db) => {
+        const s = db.subscribers.find((x) => x.id === id)
+        if (!s || s.unsubscribed_at || (s.welcome_last_sent_at && s.welcome_last_sent_at > lastBeforeIso)) return false
+        s.welcome_last_sent_at = nowIso
+        return true
+      })
+    },
     async insertSends(rows) {
       tx((db) => {
         for (const r of rows) {
