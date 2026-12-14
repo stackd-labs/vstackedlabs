@@ -31,8 +31,14 @@ const nextConfig: NextConfig = {
       // The guide used to be a public file; it is gated behind the signup form now.
       { source: '/Stackd-Before-You-Launch-Checklist.pdf', destination: '/#launch-guide', permanent: false },
       ...REMOVED_ROUTES.map((source) => ({ source, destination: '/', permanent: false })),
-      // Short link to the lead magnet landing page (the homepage section and /api/launch-guide are unchanged).
-      ...(LEAD_MAGNETS_LIVE ? [{ source: '/launch-guide', destination: '/resources/launch-guide', permanent: false }] : []),
+      // Short links to lead magnets (the homepage section and /api/launch-guide are unchanged).
+      // /check is the 8-Check Self-Audit (stackd-lead-magnets PR #2).
+      ...(LEAD_MAGNETS_LIVE
+        ? [
+            { source: '/launch-guide', destination: '/resources/launch-guide', permanent: false },
+            { source: '/check', destination: '/resources/check', permanent: false },
+          ]
+        : []),
     ]
   },
   async rewrites() {
