@@ -7,8 +7,12 @@ export function opt(v: unknown, max: number): string | null {
   return s || null
 }
 
-/** The visitor's IP as Vercel passes it on (first x-forwarded-for entry), or null. */
+/**
+ * The visitor's IP, or null. Prefers the header Vercel sets itself (a visitor can't supply it); Vercel
+ * also overwrites x-forwarded-for, which stays as the fallback for local runs.
+ */
 export function clientIp(req: Request): string | null {
+  const vercel = req.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
   const fwd = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  return fwd || req.headers.get('x-real-ip')?.trim() || null
+  return vercel || req.headers.get('x-real-ip')?.trim() || fwd || null
 }

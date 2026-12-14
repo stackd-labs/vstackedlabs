@@ -17,7 +17,11 @@ const STALE_SENDING_MS = 15 * 60_000
 /** New signups allowed from one IP per hour. */
 export const SIGNUPS_PER_IP_PER_HOUR = 10
 /** A repeat signup resends email 1 at most this often (unless it brings a new quiz result). */
-const WELCOME_RESEND_COOLDOWN_MS = 10 * 60_000
+// Repeat signups resend email 1, so anyone typing someone else's address could use the form to mail
+// them. These caps bound that: at most one resend every 6 hours per address, or one a minute when they
+// bring a new quiz result (each result is single-use and saving results is limited per IP).
+const WELCOME_RESEND_COOLDOWN_MS = 6 * 60 * 60_000
+const NEW_RESULT_RESEND_FLOOR_MS = 60_000
 /** Completed quizzes saved from one IP per hour. */
 export const RESULTS_PER_IP_PER_HOUR = 20
 
@@ -275,14 +279,20 @@ export async function signup(deps: Deps, input: SignupInput): Promise<SignupOutc
 async function resendWelcome(deps: Deps, magnet: LeadMagnetConfig, sub: Subscriber, newResult = false): Promise<SignupOutcome> {
   const now = deps.now()
   const last = sub.welcome_last_sent_at ? Date.parse(sub.welcome_last_sent_at) : 0
-  // Asked again within minutes: the first one is on its way. Don't let the form become a mail cannon.
-  // A retaken quiz is the exception: they want the new report, and each result can only be used once
-  // (and saving results is limited per IP), so it can't be used to flood an inbox.
-  if (!newResult && now.getTime() - last < WELCOME_RESEND_COOLDOWN_MS) return { kind: 'repeat', emailed: true }
+  // Unsubscribed means no more email from us, even if someone enters the address again. The visitor
+  // gets the same answer either way, so the form can't be used to learn who is on the list.
+  if (sub.unsubscribed_at) {
+    console.log(`[lead-magnets] ${magnet.slug}: repeat signup for an unsubscribed address, nothing sent`)
+    return { kind: 'repeat', emailed: true }
+  }
+  // Asked again recently: the first one is on its way. Don't let the form become a mail cannon.
+  // A retaken quiz gets a much shorter wait: they want the new report (see the caps above).
+  const wait = newResult ? NEW_RESULT_RESEND_FLOOR_MS : WELCOME_RESEND_COOLDOWN_MS
+  if (now.getTime() - last < wait) return { kind: 'repeat', emailed: true }
   try {
     await sendStep(deps, magnet, sub, magnet.steps[0])
     await deps.store.updateSubscriber(sub.id, { welcome_last_sent_at: now.toISOString() })
-    console.log(`[lead-magnets] ${magnet.slug}: repeat signup, email 1 resent${sub.unsubscribed_at ? ' (unsubscribed: sequence stays stopped)' : ''}`)
+    console.log(`[lead-magnets] ${magnet.slug}: repeat signup, email 1 resent`)
     return { kind: 'repeat', emailed: true }
   } catch (e) {
     console.error(`[lead-magnets] ${magnet.slug}: email 1 resend failed: ${errText(e)}`)

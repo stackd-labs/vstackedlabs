@@ -33,7 +33,7 @@ Post / Discord / Reddit / homepage
 Rules the code keeps:
 
 - **Same email twice:** email 1 is sent again (at most once every 10 minutes), never a second
-  sequence. An unsubscribed person who signs up again gets email 1 only; their sequence stays stopped.
+  sequence. An unsubscribed address gets nothing more, even if someone signs it up again (the visitor sees the usual success message). A repeat signup resends email 1 at most once every 6 hours (once a minute with a new Self-Audit result).
 - **Nothing sends twice:** `unique (subscriber_id, step)` in the database, and the cron *claims* a
   row (`scheduled` -> `sending`, only if nobody changed it since it was read) before sending.
   Two cron runs at once can't both send a row. The send row's id is also passed to Resend as an
