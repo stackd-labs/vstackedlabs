@@ -23,17 +23,17 @@ export interface Step {
 }
 
 export const KIND_CHOICES: (Choice & { value: IntakeKind })[] = [
-  { value: 'build', label: 'Build something new' },
-  { value: 'rescue', label: 'Fix an app that is broken' },
+  { value: 'learn', label: 'Learn to build my own project' },
+  { value: 'rescue', label: 'Fix a project that is broken or stuck' },
+  { value: 'build', label: 'Have something built for me or my company' },
   { value: 'talent', label: 'Work with Stackd (apply)' },
   { value: 'hire', label: 'Hire technical people' },
-  { value: 'learn', label: 'Learn to build' },
   { value: 'affiliate', label: 'Join the affiliate program' },
   { value: 'other', label: 'Something else' },
 ]
 
 /** What the homepage contact form offers. /careers passes its own list. */
-export const CONTACT_KINDS: IntakeKind[] = ['build', 'rescue', 'talent', 'hire', 'learn', 'other']
+export const CONTACT_KINDS: IntakeKind[] = ['learn', 'rescue', 'build', 'talent', 'hire', 'other']
 
 const SHORT = 200
 const LONG = 3000
@@ -84,9 +84,9 @@ export const STEPS: Record<IntakeKind, Step[]> = {
   rescue: [
     NAME,
     EMAIL,
-    { key: 'appUrl', prompt: 'App URL', type: 'url', max: 500, placeholder: 'https://' },
+    { key: 'appUrl', prompt: 'Link to your app, site or game, if it is live', type: 'url', optional: true, max: 500, placeholder: 'https://' },
     { key: 'repo', prompt: 'Repository link', type: 'url', optional: true, max: 500, placeholder: 'https://github.com/...' },
-    { key: 'stack', prompt: 'Stack (frameworks, languages)', type: 'text', optional: true, max: SHORT, placeholder: 'Next.js, React, Python...' },
+    { key: 'stack', prompt: 'Stack (frameworks, languages)', type: 'text', optional: true, max: SHORT, placeholder: 'Next.js, Lovable, Unity, Roblox...' },
     { key: 'hosting', prompt: 'Hosting', type: 'text', optional: true, max: SHORT, placeholder: 'Vercel, Netlify, AWS, Replit...' },
     { key: 'database', prompt: 'Database', type: 'text', optional: true, max: SHORT, placeholder: 'Supabase, Firebase, Postgres...' },
     { key: 'auth', prompt: 'Sign-in provider', type: 'text', optional: true, max: SHORT, placeholder: 'Supabase Auth, Clerk, Auth0...' },

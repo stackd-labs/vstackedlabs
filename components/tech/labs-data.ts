@@ -17,6 +17,8 @@ export interface LabsProduct {
   tags: string[]
   cta: string
   interest: string
+  /** The product's own page, when it has one. */
+  href?: string
 }
 
 export const PRODUCTS: LabsProduct[] = [
@@ -42,21 +44,22 @@ export const PRODUCTS: LabsProduct[] = [
   {
     id: 'stackd-interactive',
     name: 'Stackd Interactive',
-    kind: 'Games and interactive studio',
-    status: 'Live',
-    pitch: 'From idea to playable prototype, fast.',
-    body: 'We build Roblox games, browser games, branded mini-games, educational games, simulations and interactive digital products. AI coding agents do the heavy lifting; people do the creative direction and the testing.',
-    stepsLabel: 'How we build',
+    kind: 'Game publishing collective',
+    status: 'Open for pitches',
+    pitch: 'Make games together. Publish them together.',
+    body: 'Our games side, with its own name and its own community. Small teams called pods each make a game over about 12 weeks, and every game in the season is released together as one issue.',
+    stepsLabel: 'How it works',
     steps: [
-      { label: 'Direct', body: 'Human creative direction sets the idea, the feel and the loop.' },
-      { label: 'Build', body: 'AI coding agents turn the plan into a playable build quickly.' },
-      { label: 'Test', body: 'Real play-testing and rapid iteration, every round.' },
-      { label: 'Ship', body: 'Studio-owned games, or projects built for a client or brand.' },
+      { label: 'Pitch', body: 'Anyone can bring an idea. Every pitch gets written feedback.' },
+      { label: 'Team up', body: 'Chosen games get a pod of 4 to 6 people, with guilds to help.' },
+      { label: 'Build', body: 'Prototype, playtest and polish, with two checkpoints on the way.' },
+      { label: 'Publish', body: 'All the games go out together on release day.' },
     ],
-    tagsLabel: 'What we make',
-    tags: ['Roblox games', 'Cozy games', 'Simulators', 'Browser mini-games', 'Brand and event games', 'Educational games', 'Game assets'],
-    cta: 'Talk about a game',
-    interest: 'Stackd Interactive (a game or interactive project)',
+    tagsLabel: 'Who it is for',
+    tags: ['Developers', 'Artists', 'Designers', 'Audio', 'QA', 'Players', 'Event sponsors'],
+    cta: 'Ask about Interactive',
+    interest: 'Stackd Interactive',
+    href: '/interactive',
   },
 ]
 

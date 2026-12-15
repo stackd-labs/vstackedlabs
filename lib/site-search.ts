@@ -5,10 +5,11 @@
  * same data files the pages render, so results always match the site. Every result links to the
  * exact section, offer or role it came from.
  */
-import { DOORS, PIPELINE, RESCUE_CHECKS, STACK, TAGLINE_TEXT, TECH_DIVISIONS } from '@/components/tech/data'
-import { PEOPLE_AND_PRODUCTS, SERVICE_DIVISIONS } from '@/components/tech/services-data'
+import { DEVELOPERS_FIRST, DOORS, MISSION, PIPELINE, RESCUE_CHECKS, STACK, TAGLINE_TEXT, TECH_DIVISIONS } from '@/components/tech/data'
+import { SERVICE_PAGES } from '@/components/tech/services-data'
 import { AFFILIATE_FIT, ROLES, VALUES as CAREER_VALUES } from '@/components/tech/careers-data'
 import { IN_DEV, PRODUCTS as LABS_PRODUCTS, STAGES as LABS_STAGES } from '@/components/tech/labs-data'
+import { FAQ as INTERACTIVE_FAQ, FLOW, PITCH_LINE, ROLE_TABS } from '@/components/interactive/data'
 import { PRIVACY_SECTIONS } from '@/lib/legal/privacy'
 import { TERMS_SECTIONS } from '@/lib/legal/terms'
 import { legalSlug } from '@/lib/legal/slug'
@@ -32,6 +33,44 @@ export interface SearchEntry {
 /* ─── Hand-written answers to the questions people actually ask ───────── */
 
 const FAQ: SearchEntry[] = [
+  {
+    id: 'faq-new',
+    title: 'I am new to building with AI. Where do I start?',
+    where: 'Learn',
+    snippet:
+      'Start with Stackd Learn. You do not have to be a developer yet. Pick a program or bring your own project, build something real, and finish it.',
+    href: '/learn',
+    keywords: 'new beginner start learn learning teach course class program developer coding code ai build own',
+    boost: 2,
+  },
+  {
+    id: 'faq-ship',
+    title: 'Can you help me launch?',
+    where: 'Home / Ship it',
+    snippet:
+      'Yes. Get the free launch guide to check that your project is safe and ready for real people. If it finds something, send it to us and we will help you fix it.',
+    href: '/#launch-guide',
+    keywords: 'ship shipping launch launching publish release go live ready finish finished almost done deploy',
+    boost: 2,
+  },
+  {
+    id: 'faq-companies',
+    title: 'Do you work with companies?',
+    where: 'For companies',
+    snippet: 'Yes. We build custom software, AI tools and automations for companies, and provide technical people to keep them running.',
+    href: '/companies',
+    keywords: 'company companies business businesses enterprise corporate client clients b2b custom software automation organization',
+    boost: 2,
+  },
+  {
+    id: 'faq-games',
+    title: 'Can I make a game with you?',
+    where: 'Interactive',
+    snippet: 'Yes. In Stackd Interactive, small teams called pods make games together and publish them as one release. Pitch your own game or join someone else’s.',
+    href: '/interactive',
+    keywords: 'game games make publish release pod collective roblox unity indie join',
+    boost: 2,
+  },
   {
     id: 'faq-pricing',
     title: 'How does pricing work?',
@@ -57,17 +96,17 @@ const FAQ: SearchEntry[] = [
     title: 'How do I get started?',
     where: 'Home / Contact us',
     snippet:
-      'Fill out the contact form. Pick what you need, answer a few questions, and a real person replies within one business day.',
+      'Fill out the contact form at the bottom of any page. Pick what you need, answer a few questions, and a real person replies within one business day.',
     href: '/#contact',
     keywords: 'start started begin contact form reach talk call email hire you work with you get in touch',
     boost: 3,
   },
   {
     id: 'faq-broken',
-    title: 'My app is broken. Can you help?',
+    title: 'My project is broken. Can you help?',
     where: 'Home / Stackd Rescue',
     snippet:
-      'Yes. Stackd Rescue fixes broken, abandoned or AI-built apps. We audit it, rate every finding, and give you a plan and a quote before touching a line.',
+      'Yes. Stackd Rescue fixes broken, stuck or AI-built apps, sites and games. We check it, rate every finding, and give you a plan and a quote before touching a line.',
     href: '/#rescue',
     keywords: 'broken bug bugs crash crashing error errors not working stopped down fix fixing vibe coded lovable bolt replit cursor debug',
     boost: 3,
@@ -77,7 +116,7 @@ const FAQ: SearchEntry[] = [
     title: 'Can you build my app?',
     where: 'Home / Stackd Build',
     snippet:
-      'Yes. Stackd Build makes MVPs, web and mobile apps, AI tools, automations and SaaS. Tell us what you want built and we scope it with you.',
+      'Yes. Stackd Build makes websites and first versions of apps for builders, and custom software, AI tools and automations for companies. We scope it with you first.',
     href: '/#contact',
     keywords: 'build built create develop make app apps software website mvp product idea startup saas mobile web',
     boost: 3,
@@ -85,10 +124,10 @@ const FAQ: SearchEntry[] = [
   {
     id: 'faq-hire',
     title: 'Can you give me developers for my team?',
-    where: 'Services / Stackd Talent',
+    where: 'For companies / Hire through Talent',
     snippet:
       'Yes. Stackd Talent shortlists builders with verified skills for a project, a sprint or an ongoing seat on your team. You approve every match.',
-    href: '/services#people',
+    href: '/companies#people',
     keywords: 'developers developer engineers engineer staff staffing contractors team capacity hire people talent outsource augment',
     boost: 3,
   },
@@ -124,7 +163,7 @@ const FAQ: SearchEntry[] = [
     id: 'faq-ai',
     title: 'How do you use AI?',
     where: 'About / How we work',
-    snippet: 'AI sits underneath everything we do, never on the label. AI recommends; a person approves every decision that matters.',
+    snippet: `${DEVELOPERS_FIRST} Every decision that matters is approved by a person.`,
     href: '/about',
     keywords: 'ai artificial intelligence claude openai chatgpt automation agent agents machine learning',
     boost: 1,
@@ -150,7 +189,7 @@ const FAQ: SearchEntry[] = [
   {
     id: 'faq-discord',
     title: 'Is there a community?',
-    where: 'Homepage: Community',
+    where: 'Community, at the bottom of every page',
     snippet: 'Yes, join the Stackd Discord: a help desk, weekly live build sessions, feedback on your work, and shared resources. Free to join.',
     href: '/#community',
     keywords: 'discord community chat server join help desk live sessions feedback resources prompts templates tutorials social follow',
@@ -169,7 +208,7 @@ const FAQ: SearchEntry[] = [
     id: 'faq-email',
     title: 'What is your email?',
     where: 'Contact',
-    snippet: 'Chanel@stackdstudiosai.com, or use the contact form on the homepage.',
+    snippet: 'Chanel@stackdstudiosai.com, or use the contact form at the bottom of any page.',
     href: '/#contact',
     keywords: 'email mail address phone number contact reach',
     boost: 2,
@@ -192,33 +231,45 @@ const DOOR_ENTRIES: SearchEntry[] = DOORS.map((d) => ({
   title: d.label,
   where: `Home / ${d.routesTo}`,
   snippet: d.summary,
-  href: d.id === 'talent' ? '/careers' : d.id === 'labs' ? '/labs' : '/#contact',
+  href: d.href ?? '/#contact',
   body: d.steps.join(' '),
 }))
 
-const SERVICES: SearchEntry[] = SERVICE_DIVISIONS.flatMap((d) =>
-  d.groups.flatMap((g) =>
-    g.offers.map((o) => ({
-      id: `svc-${o.slug}`,
-      title: o.name,
-      where: `Services / ${d.name}`,
-      snippet: o.pitch,
-      href: `/services#${o.slug}`,
-      keywords: `${d.name} ${g.label} service offer`,
-      body: o.bullets.join(' '),
-    })),
+const SERVICES: SearchEntry[] = Object.values(SERVICE_PAGES).flatMap((p) => [
+  {
+    id: `page-${p.path}`,
+    title: p.label,
+    where: p.label,
+    snippet: p.intro,
+    href: p.path,
+    keywords: p.path === '/companies' ? 'company business enterprise team b2b' : p.path === '/learn' ? 'learn course class cohort training program beginner' : undefined,
+  },
+  ...p.divisions.flatMap((d) =>
+    d.groups.flatMap((g) =>
+      g.offers.map((o) => ({
+        id: `svc-${o.slug}`,
+        title: o.name,
+        where: `${p.label} / ${g.label}`,
+        snippet: o.pitch,
+        href: `${p.path}#${o.slug}`,
+        keywords: `${d.name} ${g.label} service offer${d.id === 'learn' ? ' program' : ''}`,
+        body: o.bullets.join(' '),
+      })),
+    ),
   ),
-)
+])
 
-const PEOPLE: SearchEntry[] = PEOPLE_AND_PRODUCTS.map((p) => ({
-  id: `people-${p.id}`,
-  title: p.name,
-  where: 'Services / Talent, Jobs and Labs',
-  snippet: p.line,
-  href: p.href ?? '/services#people',
-  body: p.steps.join(' '),
-  keywords: p.id === 'talent' ? 'hire hiring developers engineers staff staffing people team' : undefined,
-}))
+const PEOPLE: SearchEntry[] = [
+  {
+    id: 'people-talent',
+    title: 'Find work through Stackd Talent',
+    where: 'Careers / Stackd Talent',
+    snippet: 'Verified skills matched to real work: full-time, part-time, contract, freelance and micro-gigs.',
+    href: '/careers',
+    keywords: 'find work job jobs gigs careers talent',
+    boost: 1,
+  },
+]
 
 const RESCUE: SearchEntry[] = [
   {
@@ -271,6 +322,9 @@ const CAREER_EXTRA: SearchEntry[] = [
   })),
 ]
 
+/** The Labs page is hidden for now (see next.config.ts), so search must not send people there. */
+const LABS_PAGE_ON: boolean = false
+
 const LABS: SearchEntry[] = [
   ...LABS_PRODUCTS.map((p) => ({
     id: `labs-${p.id}`,
@@ -308,12 +362,66 @@ const LABS: SearchEntry[] = [
   },
 ]
 
+const INTERACTIVE: SearchEntry[] = [
+  {
+    id: 'interactive-home',
+    title: 'Stackd Interactive',
+    where: 'Interactive',
+    snippet: PITCH_LINE,
+    href: '/interactive',
+    keywords: 'game games dev collective community pod pods roblox unity indie',
+    boost: 2,
+  },
+  {
+    id: 'interactive-flow',
+    title: 'How a game gets made',
+    where: 'Interactive / How it works',
+    snippet: FLOW.map((s) => s.name).join(', ') + '.',
+    href: '/interactive#how-it-works',
+    body: FLOW.map((s) => s.summary).join(' '),
+  },
+  {
+    id: 'interactive-roles',
+    title: 'Join a pod or guild',
+    where: 'Interactive / Pods and guilds',
+    snippet: ROLE_TABS.flatMap((t) => t.roles.map((r) => r.name)).join(', ') + '.',
+    href: '/interactive#pods-and-guilds',
+    keywords: 'game volunteer contribute artist designer engineer audio music qa marketing',
+  },
+  {
+    id: 'interactive-pitch',
+    title: 'Pitch a game',
+    where: 'Interactive / Pitch night',
+    snippet: 'Send your game idea and see the scorecard every pitch is read against.',
+    href: '/interactive#pitch-night',
+    keywords: 'idea submit proposal scorecard game',
+    boost: 3,
+  },
+  {
+    id: 'interactive-events',
+    title: 'Game events and gameathons',
+    where: 'Interactive / Events',
+    snippet: 'Pitch nights, gameathons and playtests, plus how to sponsor one.',
+    href: '/interactive#events',
+    keywords: 'sponsor sponsorship partner gameathon hackathon jam playtest event',
+  },
+  ...INTERACTIVE_FAQ.map((f, i) => ({
+    id: `interactive-faq-${i}`,
+    title: f.q,
+    where: 'Interactive / FAQ',
+    snippet: f.a,
+    href: '/interactive#faq',
+    keywords: 'game games',
+    boost: -1,
+  })),
+]
+
 const ABOUT: SearchEntry[] = [
   {
     id: 'about-who',
     title: 'What is Stackd?',
     where: 'About',
-    snippet: `A technology ecosystem: ${TAGLINE_TEXT} We build software for clients, rescue apps that broke, train and verify technical talent, connect people with work, and build products of our own.`,
+    snippet: `${TAGLINE_TEXT} ${MISSION}`,
     href: '/about',
     keywords: 'about who what company stackd studios ai mission ecosystem',
     boost: 2,
@@ -369,7 +477,8 @@ export const SEARCH_INDEX: SearchEntry[] = [
   ...RESCUE,
   ...ROLE_ENTRIES,
   ...CAREER_EXTRA,
-  ...LABS,
+  ...(LABS_PAGE_ON ? LABS : []),
+  ...INTERACTIVE,
   ...ABOUT,
   ...LEGAL,
 ]
@@ -396,7 +505,7 @@ const SYNONYMS: Record<string, string[]> = {
   job: ['careers', 'role', 'jobs'],
   jobs: ['careers', 'role'],
   career: ['careers', 'role'],
-  work: ['careers', 'jobs'],
+  work: ['careers', 'talent'],
   developer: ['engineer'],
   dev: ['engineer', 'developer'],
   programmer: ['engineer'],

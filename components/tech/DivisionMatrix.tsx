@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import type { MouseEvent } from 'react'
 import { TAGLINE, TECH_DIVISIONS, type Verb } from './data'
 
-const VERB_LABEL: Record<Verb, string> = { BUILD: TAGLINE[0], FIX: TAGLINE[1], SCALE: TAGLINE[2] }
+const VERB_LABEL: Record<Verb, string> = { BUILD: TAGLINE[0], FIX: TAGLINE[1], SHIP: TAGLINE[2] }
 
 function spotlight(e: MouseEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect()
@@ -18,11 +18,11 @@ export default function DivisionMatrix() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">02 / The divisions</p>
+            <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">04 / The divisions</p>
             <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)]">Six divisions. One core.</h2>
           </div>
           <ul className="flex gap-2 font-mono-t text-[11px] uppercase tracking-[0.14em]">
-            {(['BUILD', 'FIX', 'SCALE'] as Verb[]).map((v) => (
+            {(['BUILD', 'FIX', 'SHIP'] as Verb[]).map((v) => (
               <li key={v} className="border border-[var(--t-line-hi)] rounded-md px-3 py-2 text-[var(--t-muted)]">
                 {VERB_LABEL[v]}
               </li>
@@ -43,7 +43,7 @@ export default function DivisionMatrix() {
             >
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                style={{ background: 'radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255,216,77,0.09), transparent 60%)' }}
+                style={{ background: 'radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb),0.09), transparent 60%)' }}
                 aria-hidden="true"
               />
               <div className="t-scan-line" aria-hidden="true" />
@@ -66,7 +66,7 @@ export default function DivisionMatrix() {
                 {d.covers.map((c) => (
                   <li
                     key={c}
-                    className="font-mono-t text-[11px] text-[var(--t-muted)] border border-[var(--t-line-hi)] rounded px-2 py-1 group-hover:border-[#3A3420] transition-colors"
+                    className="font-mono-t text-[11px] text-[var(--t-muted)] border border-[var(--t-line-hi)] rounded px-2 py-1 group-hover:border-[rgba(var(--accent-rgb),0.25)] transition-colors"
                   >
                     {c}
                   </li>

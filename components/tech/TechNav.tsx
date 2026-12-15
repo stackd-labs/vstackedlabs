@@ -11,15 +11,15 @@ export function StackdMark({ size = 28 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
       <path d="M24 9.2 16 4.2 8 9.2v4.6l11.4 7" stroke="#ECEAE4" strokeWidth="2.6" strokeLinejoin="round" />
       <path d="M12.6 11.3 24 18.4" stroke="#ECEAE4" strokeWidth="2.6" />
-      <path d="M8 18.6v1.8l8 5 8-5v-1.8" stroke="#FFD84D" strokeWidth="2.6" strokeLinejoin="round" />
-      <path d="M8 23.4v1.6l8 5 8-5v-1.6" stroke="#FFD84D" strokeWidth="2.6" strokeLinejoin="round" opacity="0.7" />
+      <path d="M8 18.6v1.8l8 5 8-5v-1.8" stroke="var(--accent)" strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M8 23.4v1.6l8 5 8-5v-1.6" stroke="var(--accent)" strokeWidth="2.6" strokeLinejoin="round" opacity="0.7" />
     </svg>
   )
 }
 
 export function Wordmark() {
   return (
-    <PageLink href="/" className="flex items-center gap-2.5" aria-label="Stackd Studios AI home">
+    <PageLink href="/" className="t-brand flex items-center gap-2.5" aria-label="Stackd Studios AI home">
       <StackdMark />
       <span className="font-mono-t text-[11px] sm:text-[15px] font-bold tracking-[0.12em] sm:tracking-[0.24em] text-[var(--t-text)] whitespace-nowrap">
         STACK<span className="neon-text">D</span>{' '}
@@ -31,11 +31,10 @@ export function Wordmark() {
 
 const LINKS = [
   { label: 'Start here', href: '/#start-here' },
-  { label: 'Divisions', href: '/#divisions' },
-  { label: 'Rescue', href: '/#rescue' },
-  { label: 'Community', href: '/#community' },
+  { label: 'Learn', href: '/learn' },
   { label: 'Services', href: '/services' },
-  { label: 'Labs', href: '/labs' },
+  { label: 'Interactive', href: '/interactive' },
+  { label: 'Companies', href: '/companies' },
 ]
 
 export default function TechNav() {
@@ -57,19 +56,19 @@ export default function TechNav() {
           event.currentTarget.querySelector<HTMLButtonElement>('[aria-controls="tech-mobile-menu"]')?.focus()
         }
       }}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`t-brand fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled ? 'bg-[#07080A]/80 backdrop-blur-xl border-b border-[var(--t-line)]' : 'bg-transparent border-b border-transparent'
       }`}
     >
       <nav aria-label="Main navigation" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
         <Wordmark />
 
-        <ul className="hidden lg:flex items-center gap-0.5">
+        <ul className="hidden min-[1080px]:flex items-center gap-0.5">
           {LINKS.map((l) => (
             <li key={l.href}>
               <PageLink
                 href={l.href}
-                className="font-mono-t text-[12px] uppercase tracking-[0.1em] text-[var(--t-muted)] hover:text-[var(--t-neon)] px-2.5 py-2 rounded-md transition-colors whitespace-nowrap"
+                className="font-mono-t text-[12px] uppercase tracking-[0.1em] text-[var(--t-muted)] hover:text-[var(--t-neon)] px-1.5 py-2 rounded-md transition-colors whitespace-nowrap"
               >
                 {l.label}
               </PageLink>
@@ -77,17 +76,17 @@ export default function TechNav() {
           ))}
         </ul>
 
-        <div className="hidden lg:flex items-center gap-4">
-          <GuideLink className="hidden xl:inline-block font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] text-[var(--t-neon)] border border-[var(--t-neon)] px-4 py-2.5 rounded-md hover:shadow-[0_0_24px_rgba(255,216,77,0.35)] transition-shadow whitespace-nowrap">
+        <div className="hidden min-[1080px]:flex items-center gap-4">
+          <GuideLink className="hidden min-[1300px]:inline-block font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] text-[var(--t-neon)] border border-[var(--t-neon)] px-4 py-2.5 rounded-md hover:shadow-[0_0_24px_rgba(var(--accent-rgb),0.35)] transition-shadow whitespace-nowrap">
             Free launch guide
           </GuideLink>
-          <ContactLink className="font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2.5 rounded-md hover:shadow-[0_0_24px_rgba(255,216,77,0.55)] transition-shadow whitespace-nowrap">
+          <ContactLink className="font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2.5 rounded-md hover:shadow-[0_0_24px_rgba(var(--accent-rgb),0.55)] transition-shadow whitespace-nowrap">
             Contact us
           </ContactLink>
         </div>
 
         <button
-          className="lg:hidden font-mono-t text-xs uppercase tracking-[0.14em] text-[var(--t-text)] border border-[var(--t-line-hi)] rounded-md px-3 py-2"
+          className="min-[1080px]:hidden font-mono-t text-xs uppercase tracking-[0.14em] text-[var(--t-text)] border border-[var(--t-line-hi)] rounded-md px-3 py-2"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="tech-mobile-menu"
@@ -97,7 +96,7 @@ export default function TechNav() {
       </nav>
 
       {open && (
-        <div id="tech-mobile-menu" className="lg:hidden bg-[#07080A]/95 backdrop-blur-xl border-b border-[var(--t-line)] px-4 pb-5">
+        <div id="tech-mobile-menu" className="min-[1080px]:hidden bg-[#07080A]/95 backdrop-blur-xl border-b border-[var(--t-line)] px-4 pb-5">
           <ul className="flex flex-col">
             {LINKS.map((l) => (
               <li key={l.href}>

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import TechNav from '@/components/tech/TechNav'
 import CareersContent from '@/components/tech/CareersContent'
+import PageClose from '@/components/tech/PageClose'
 import { TechFooter } from '@/components/tech/TechCTA'
 
 const TITLE = 'Careers at Stackd Studios AI: remote roles'
 const DESCRIPTION =
-  'Join Stackd Studios AI, a remote technology ecosystem. Contract, freelance, part-time and full-time roles for builders, designers and operators, plus an affiliate and creator program.'
+  'Join the remote team that helps people build, rescue and ship with AI. Contract, freelance, part-time and full-time roles for builders, designers and operators, plus an affiliate and creator program.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,6 +21,7 @@ export default function CareersPage() {
       <TechNav />
       <main id="main-content" tabIndex={-1}>
         <CareersContent />
+        <PageClose />
       </main>
       <TechFooter />
     </div>

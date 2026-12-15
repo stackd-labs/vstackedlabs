@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import PageLink from './PageLink'
 import StackaCam from './StackaCam'
 import TerminalForm, { openIntake } from './TerminalForm'
 import { IN_DEV, PRODUCTS, STAGES } from './labs-data'
@@ -12,7 +13,7 @@ import { IN_DEV, PRODUCTS, STAGES } from './labs-data'
 // and the outreach system stay private.
 
 const btnPrimary =
-  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow'
+  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow'
 const btnGhost =
   'font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] hover:border-[var(--t-neon)] hover:text-[var(--t-neon)] px-6 py-4 rounded-md transition-colors'
 
@@ -35,7 +36,7 @@ function Hero() {
   const d = 'text-[var(--t-dim)]'
   const rows: [string, string, string, string][] = [
     ['business-brain', 'live', 'ai / knowledge', v],
-    ['stackd-interactive', 'live', 'games studio', v],
+    ['stackd-interactive', 'open', 'game publishing', v],
     ['games/', 'in dev', `${IN_DEV[0].items.length} titles`, v],
     ['apps/', 'in dev', `${IN_DEV[1].items.length} products`, v],
     ['ecosystem/', 'in dev', `${IN_DEV[2].items.length} platforms`, v],
@@ -45,7 +46,7 @@ function Hero() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.14), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.14), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-16 grid lg:grid-cols-[1.05fr_1fr] gap-12 items-center">
@@ -121,7 +122,7 @@ function Products() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
           <Eyebrow>01 / Live now</Eyebrow>
-          <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)]">What is shipping.</h2>
+          <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)]">What you can join or use today.</h2>
         </div>
         <div className="flex flex-col gap-6">
           {PRODUCTS.map((p, i) => (
@@ -158,9 +159,16 @@ function Products() {
                       </li>
                     ))}
                   </ul>
-                  <button onClick={() => interest(p.interest)} className={btnPrimary}>
-                    {p.cta}
-                  </button>
+                  <div className="flex flex-wrap gap-3">
+                    <button onClick={() => interest(p.interest)} className={btnPrimary}>
+                      {p.cta}
+                    </button>
+                    {p.href && (
+                      <PageLink href={p.href} className={btnGhost}>
+                        Visit {p.name}
+                      </PageLink>
+                    )}
+                  </div>
                 </div>
                 <div className="p-7 sm:p-10 tech-grid-fine">
                   <p className="font-mono-t text-[11px] uppercase tracking-[0.18em] text-[var(--t-dim)] mb-5">{p.stepsLabel}</p>
@@ -275,7 +283,7 @@ function Stages() {
                 transition={{ duration: 0.35, delay: i * 0.08 }}
                 className={`md:flex-1 rounded-xl border p-4 text-center ${
                   i === STAGES.length - 1
-                    ? 'border-[var(--t-neon)] shadow-[0_0_24px_rgba(255,216,77,0.25)] bg-[var(--t-surface)]'
+                    ? 'border-[var(--t-neon)] shadow-[0_0_24px_rgba(var(--accent-rgb),0.25)] bg-[var(--t-surface)]'
                     : 'border-[var(--t-line-hi)] bg-[var(--t-surface)]'
                 }`}
               >
@@ -331,7 +339,7 @@ function LabsForm() {
               </span>
             </span>
           </div>
-          <TerminalForm title="labs-inbox" intro="Labs inbox. Answer one question at a time." />
+          <TerminalForm anchor={FORM} title="labs-inbox" intro="Labs inbox. Answer one question at a time." />
         </div>
       </div>
     </section>

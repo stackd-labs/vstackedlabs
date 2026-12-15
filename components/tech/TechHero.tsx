@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { TAGLINE } from './data'
+import { DEVELOPERS_FIRST, TAGLINE } from './data'
 
 type Line = { t: string; kind?: 'cmd' | 'info' | 'fail' | 'pass' | 'warn' | 'dim' | 'done' }
 
 const RUN: Line[] = [
-  { t: 'stackd rescue scan --app client-portal', kind: 'cmd' },
+  { t: 'stackd rescue scan --app my-first-app', kind: 'cmd' },
   { t: 'cloning repository ........... done', kind: 'dim' },
   { t: 'stack: Next.js / Supabase / Stripe / Vercel', kind: 'info' },
   { t: '[scan] security .............. 2 findings', kind: 'warn' },
@@ -56,14 +56,14 @@ function Terminal() {
   }, [shown])
 
   return (
-    <div className="relative rounded-xl border border-[var(--t-line-hi)] bg-[#0A0C10]/90 backdrop-blur shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(255,216,77,0.06)] overflow-hidden">
+    <div className="relative rounded-xl border border-[var(--t-line-hi)] bg-[#0A0C10]/90 backdrop-blur shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8),0_0_0_1px_rgba(var(--accent-rgb),0.06)] overflow-hidden">
       <div className="flex items-center justify-between px-4 h-10 border-b border-[var(--t-line)] bg-[var(--t-surface)]">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="w-2.5 h-2.5 rounded-full bg-[#2A303B]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#2A303B]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[var(--t-neon)]" />
         </div>
-        <span className="font-mono-t text-[11px] tracking-[0.12em] text-[var(--t-dim)] truncate mx-3">stackd@rescue: ~/client-portal</span>
+        <span className="font-mono-t text-[11px] tracking-[0.12em] text-[var(--t-dim)] truncate mx-3">stackd@rescue: ~/my-first-app</span>
         <span className="font-mono-t text-[10px] uppercase tracking-[0.14em] text-[var(--t-cyan)] flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--t-cyan)] t-pulse" aria-hidden="true" />
           <button type="button" onClick={() => setPaused((value) => !value)}
@@ -103,7 +103,7 @@ export default function TechHero() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.16), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.16), transparent)' }}
         aria-hidden="true"
       />
 
@@ -125,7 +125,7 @@ export default function TechHero() {
               className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-muted)] mb-7 flex items-center gap-3"
             >
               <span className="inline-block w-8 h-px bg-[var(--t-neon)]" aria-hidden="true" />
-              A technology ecosystem
+              For people building with AI
             </motion.p>
 
             <h1 className="text-[clamp(56px,9.2vw,124px)] leading-[0.92] tracking-[0.01em] mb-8">
@@ -154,8 +154,9 @@ export default function TechHero() {
               transition={{ duration: 0.6, delay: 1.7 }}
               className="text-[var(--t-muted)] text-lg md:text-xl leading-relaxed max-w-xl mb-10"
             >
-              We build software for clients, rescue software that broke, and train and verify the technical talent
-              that helps you scale. Then we connect those people with real work, and build products of our own.
+              Software got easier to start. It did not get easier to finish. We help you build, rescue and ship your
+              apps, sites and games.
+              <span className="block mt-4 text-[var(--t-text)]">{DEVELOPERS_FIRST}</span>
             </motion.p>
 
             <motion.div
@@ -166,7 +167,7 @@ export default function TechHero() {
             >
               <a
                 href="#start-here"
-                className="font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow"
+                className="font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow"
               >
                 Find your way in
               </a>
@@ -174,7 +175,7 @@ export default function TechHero() {
                 href="#rescue"
                 className="font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] hover:border-[var(--t-neon)] hover:text-[var(--t-neon)] px-6 py-4 rounded-md transition-colors"
               >
-                My app is broken
+                My project is broken
               </a>
             </motion.div>
           </div>

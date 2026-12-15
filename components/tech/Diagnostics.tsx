@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion'
 import { RESCUE_CHECKS } from './data'
+import { openIntake } from './TerminalForm'
 
 const INTAKE = [
-  'App URL', 'Repository', 'Stack', 'Hosting', 'Database', 'Auth', 'Payment provider',
+  'Link, if it is live', 'Repository', 'Stack', 'Hosting', 'Database', 'Auth', 'Payment provider',
   'Known issues', 'Business impact', 'Urgency', 'Current team', 'Docs', 'Access needed',
 ]
 
@@ -13,18 +14,18 @@ export default function Diagnostics() {
     <section id="rescue" className="relative py-24 md:py-32 border-t border-[var(--t-line)] overflow-hidden scroll-mt-16">
       <div
         className="absolute right-[-200px] top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.08), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.08), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.15fr] gap-14 items-center">
         <div>
-          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">03 / Fix it</p>
+          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">02 / Fix it</p>
           <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)] mb-5">
             Built fast. Broke later. We fix that.
           </h2>
           <p className="text-[var(--t-muted)] text-lg leading-relaxed mb-8 max-w-xl">
-            AI tools made it easy to build an app in a weekend. Keeping it secure, paid for and online is a different
-            job. Stackd Rescue audits what you have, rates every finding by severity, and hands you a plan and a quote
+            AI tools made it easy to build an app, site or game in a weekend. Keeping it secure, working and online is a
+            different job. Stackd Rescue audits what you have, rates every finding by severity, and hands you a plan and a quote
             before we touch a line.
           </p>
 
@@ -38,8 +39,12 @@ export default function Diagnostics() {
           </ul>
 
           <a
-            href="https://dash.stackdstudiosai.com/forms/rescue"
-            className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow"
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault()
+              openIntake('rescue')
+            }}
+            className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow"
           >
             Request a rescue
           </a>
@@ -53,7 +58,7 @@ export default function Diagnostics() {
               <span className="absolute inset-0 rounded-full border border-[var(--t-line-hi)]" />
               <span
                 className="t-sweep absolute inset-0 rounded-full"
-                style={{ background: 'conic-gradient(from 0deg, transparent 70%, rgba(255,216,77,0.7))' }}
+                style={{ background: 'conic-gradient(from 0deg, transparent 70%, rgba(var(--accent-rgb),0.7))' }}
               />
             </span>
           </div>

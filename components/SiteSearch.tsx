@@ -9,13 +9,15 @@ import { searchSite, type SearchEntry } from '@/lib/site-search'
 // against lib/site-search.ts; nothing typed here is sent anywhere.
 
 const SUGGESTIONS: { match: RegExp; items: string[] }[] = [
-  { match: /^\/services/, items: ['How does pricing work?', 'App Diagnostic', 'I need developers for my team'] },
-  { match: /^\/labs/, items: ['Business Brain', 'What games are you building?', 'Join the waitlist'] },
+  { match: /^\/services/, items: ['How does pricing work?', 'My project is broken', 'App Diagnostic'] },
+  { match: /^\/learn/, items: ['I am new, where do I start?', 'Kids and teens', 'How do I find work?'] },
+  { match: /^\/companies/, items: ['How does pricing work?', 'I need developers for my team', 'Business Brain'] },
+  { match: /^\/interactive/, items: ['How do I pitch a game?', 'What is a gameathon?', 'Do I need experience?'] },
   { match: /^\/careers/, items: ['Do I have to be full time?', 'Game developer', 'Affiliate program'] },
   { match: /^\/about/, items: ['How do you use AI?', 'Where are you located?', 'What tech do you use?'] },
   { match: /^\/(privacy|terms)/, items: ['Refund policy', 'Do I own the code?', 'How is my data used?'] },
 ]
-const DEFAULT_SUGGESTIONS = ['How does pricing work?', 'My app is broken', 'Are you hiring?']
+const DEFAULT_SUGGESTIONS = ['I am new, where do I start?', 'My project is broken', 'Can you help me launch?']
 
 export default function SiteSearch() {
   const pathname = usePathname()
@@ -106,7 +108,7 @@ export default function SiteSearch() {
           ref={launcherRef}
           onClick={() => setOpen(true)}
           aria-label="Ask Stacka, search the site"
-          className="fixed z-[70] right-4 sm:right-6 bottom-[calc(env(safe-area-inset-bottom,0px)+16px)] sm:bottom-6 flex items-center gap-2.5 bg-[var(--t-neon)] text-[#07080A] font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] pl-3.5 pr-4 py-3 rounded-full shadow-[0_10px_40px_-6px_rgba(255,216,77,0.55)] hover:shadow-[0_10px_50px_-4px_rgba(255,216,77,0.8)] transition-shadow"
+          className="fixed z-[70] right-4 sm:right-6 bottom-[calc(env(safe-area-inset-bottom,0px)+16px)] sm:bottom-6 flex items-center gap-2.5 bg-[var(--t-neon)] text-[#07080A] font-mono-t text-[12.5px] font-bold uppercase tracking-[0.1em] pl-3.5 pr-4 py-3 rounded-full shadow-[0_10px_40px_-6px_rgba(var(--accent-rgb),0.55)] hover:shadow-[0_10px_50px_-4px_rgba(var(--accent-rgb),0.8)] transition-shadow"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
@@ -122,7 +124,7 @@ export default function SiteSearch() {
         <div
           role="dialog"
           aria-label="Ask Stacka"
-          className="fixed z-[70] right-4 sm:right-6 bottom-[calc(env(safe-area-inset-bottom,0px)+16px)] sm:bottom-6 w-[min(440px,calc(100vw-2rem))] max-h-[min(640px,calc(100dvh-6rem))] flex flex-col rounded-2xl border border-[var(--t-line-hi)] bg-[#0A0C10]/95 backdrop-blur-xl shadow-[0_30px_80px_-10px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,216,77,0.08)] overflow-hidden"
+          className="fixed z-[70] right-4 sm:right-6 bottom-[calc(env(safe-area-inset-bottom,0px)+16px)] sm:bottom-6 w-[min(440px,calc(100vw-2rem))] max-h-[min(640px,calc(100dvh-6rem))] flex flex-col rounded-2xl border border-[var(--t-line-hi)] bg-[#0A0C10]/95 backdrop-blur-xl shadow-[0_30px_80px_-10px_rgba(0,0,0,0.9),0_0_0_1px_rgba(var(--accent-rgb),0.08)] overflow-hidden"
         >
           <div className="flex items-center gap-3 px-4 h-14 border-b border-[var(--t-line)] bg-[var(--t-surface)] shrink-0">
             <span className="relative w-9 h-9 shrink-0 rounded-full bg-[#12151B] border border-[var(--t-line-hi)] overflow-hidden">
@@ -155,7 +157,7 @@ export default function SiteSearch() {
                 value={query}
                 onChange={(e) => search(e.target.value)}
                 onKeyDown={onInputKey}
-                placeholder="Pricing, rescue, careers, Labs..."
+                placeholder="Learn, rescue, games, careers..."
                 autoComplete="off"
                 spellCheck={false}
                 role="combobox"

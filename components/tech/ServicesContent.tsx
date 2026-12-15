@@ -3,14 +3,15 @@
 import { motion } from 'framer-motion'
 import PageLink from './PageLink'
 import StackaCam from './StackaCam'
-import TerminalForm, { openIntake } from './TerminalForm'
-import { OFFER_COUNT, PEOPLE_AND_PRODUCTS, SERVICE_DIVISIONS, type ServiceOffer } from './services-data'
+import { openIntake } from './TerminalForm'
+import { SERVICE_PAGES, offerCount, type ServiceOffer, type ServicePage } from './services-data'
 import type { IntakeKind } from './intake-steps'
 
-// /services. No prices (Chanel, 2026-10-07): every project is scoped to fit, pricing is fair.
+// /services, /learn and /companies share this layout; the content is SERVICE_PAGES in services-data.ts.
+// No prices (Chanel, 2026-10-07): every project is scoped to fit, pricing is fair.
 
 const btnPrimary =
-  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow'
+  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow'
 const btnGhost =
   'font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] hover:border-[var(--t-neon)] hover:text-[var(--t-neon)] px-6 py-4 rounded-md transition-colors'
 
@@ -25,7 +26,7 @@ const DETAIL_FIELD: Partial<Record<IntakeKind, string>> = {
 
 function quote(kind: IntakeKind, offer?: string) {
   const field = DETAIL_FIELD[kind]
-  openIntake(kind, offer && field ? { [field]: `Interested in: ${offer}. ` } : {}, 'quote')
+  openIntake(kind, offer && field ? { [field]: `Interested in: ${offer}. ` } : {})
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
@@ -34,7 +35,8 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 /* ─── Hero ─────────────────────────────────────────────────────────── */
 
-function Hero() {
+function Hero({ page }: { page: ServicePage }) {
+  const total = page.divisions.reduce((n, dv) => n + offerCount(dv), 0)
   const k = 'text-[var(--t-cyan)]'
   const v = 'text-[var(--t-neon)]'
   const d = 'text-[var(--t-dim)]'
@@ -43,14 +45,14 @@ function Hero() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.14), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.14), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-16 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
         <div>
           <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-muted)] mb-7 flex items-center gap-3">
             <span className="inline-block w-8 h-px bg-[var(--t-neon)]" aria-hidden="true" />
-            Services
+            {page.label}
           </p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
@@ -58,25 +60,24 @@ function Hero() {
             transition={{ duration: 0.6 }}
             className="text-[clamp(56px,9vw,120px)] leading-[0.92] text-[var(--t-text)] mb-8"
           >
-            What we <span className="neon-text">do.</span>
+            {page.title[0]} <span className="neon-text">{page.title[1]}</span>
           </motion.h1>
           <p className="text-[var(--t-muted)] text-lg md:text-xl leading-relaxed max-w-xl mb-10">
-            We build new software, rescue software that broke, and train and supply the people who keep it running.
-            Here is everything we offer, grouped by division.
+            {page.intro}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#build" className={btnPrimary}>
-              See services
+            <a href={`#${page.divisions[0].id}`} className={btnPrimary}>
+              See the list
             </a>
             <a
-              href="#quote"
+              href="#contact"
               onClick={(e) => {
                 e.preventDefault()
-                openIntake(undefined, {}, 'quote')
+                openIntake()
               }}
               className={btnGhost}
             >
-              Get a quote
+              {page.form.cta}
             </a>
           </div>
         </div>
@@ -88,35 +89,26 @@ function Hero() {
               <span className="w-2.5 h-2.5 rounded-full bg-[#2A303B]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[var(--t-neon)]" />
             </div>
-            <span className="font-mono-t text-[11px] tracking-[0.12em] text-[var(--t-dim)]">stackd services --list</span>
+            <span className="font-mono-t text-[11px] tracking-[0.12em] text-[var(--t-dim)]">{page.command}</span>
             <span className="w-10" aria-hidden="true" />
           </div>
           <pre className="font-mono-t text-[12.5px] sm:text-[13px] leading-[1.9] p-5 overflow-x-auto text-[var(--t-text)]">
-            {SERVICE_DIVISIONS.map((dv) => {
-              const n = dv.groups.reduce((m, g) => m + g.offers.length, 0)
-              return (
-                <span key={dv.id}>
-                  <span className={k}>{dv.id.padEnd(8)}</span>
-                  <span className={v}>{String(n).padStart(2)} offers</span>
+            {page.divisions.flatMap((dv) =>
+              dv.groups.map((g) => (
+                <span key={dv.id + g.label}>
+                  <span className={k}>{g.label.toLowerCase().replaceAll(' ', '-').padEnd(26)}</span>
+                  <span className={v}>{g.offers.length}</span>
                   <span className={d}>  {dv.verb}</span>
                   {'\n'}
                 </span>
-              )
-            })}
-            {PEOPLE_AND_PRODUCTS.map((p) => (
-              <span key={p.id}>
-                <span className={k}>{p.id.padEnd(8)}</span>
-                <span className={v}>  active</span>
-                <span className={d}>     {p.verb}</span>
-                {'\n'}
-              </span>
-            ))}
+              )),
+            )}
             {'\n'}
-            <span className={k}>total</span>: <span className={v}>{OFFER_COUNT} offers, 6 divisions</span>
+            <span className={k}>total</span>: <span className={v}>{total}</span>
             {'\n'}
-            <span className={k}>pricing</span>: <span className={v}>scoped per project</span>
+            <span className={k}>pricing</span>: <span className={v}>scoped to fit, quoted first</span>
             {'\n'}
-            <span className={k}>quotes</span>: <span className={v}>fair, clear, before work starts</span>
+            <span className={k}>reviewed_by</span>: <span className={v}>a real person</span>
           </pre>
         </div>
       </div>
@@ -179,15 +171,15 @@ function PricingPromise() {
 
 /* ─── Division sections ────────────────────────────────────────────── */
 
-function JumpBar() {
+function JumpBar({ page }: { page: ServicePage }) {
   const links = [
-    ...SERVICE_DIVISIONS.map((d) => ({ id: d.id, label: d.name.replace('Stackd ', '') })),
-    { id: 'people', label: 'Talent, Jobs, Labs' },
-    { id: 'quote', label: 'Get a quote' },
+    ...page.divisions.map((d) => ({ id: d.id, label: d.name.replace('Stackd ', '') })),
+    { id: 'people', label: page.related.eyebrow },
+    { id: 'contact', label: page.form.cta },
   ]
   return (
     <div className="sticky top-16 z-30 bg-[#07080A]/85 backdrop-blur-xl border-y border-[var(--t-line)]">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2" aria-label="Services sections">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto py-2" aria-label={`${page.label} sections`}>
         {links.map((l) => (
           <a
             key={l.id}
@@ -224,7 +216,7 @@ function FillerCard({ count, kind }: { count: number; kind: IntakeKind }) {
   )
 }
 
-function OfferCard({ offer, kind, index }: { offer: ServiceOffer; kind: IntakeKind; index: number }) {
+function OfferCard({ offer, kind, index, cta }: { offer: ServiceOffer; kind: IntakeKind; index: number; cta: string }) {
   return (
     <motion.article
       id={offer.slug}
@@ -240,7 +232,7 @@ function OfferCard({ offer, kind, index }: { offer: ServiceOffer; kind: IntakeKi
       />
       {offer.viaTalent && (
         <div className="mb-4 font-mono-t text-[10.5px] uppercase tracking-[0.14em]">
-          <span className="text-[var(--t-neon)] border border-[#3A3420] rounded px-2 py-1">via Stackd Talent</span>
+          <span className="text-[var(--t-neon)] border border-[rgba(var(--accent-rgb),0.25)] rounded px-2 py-1">via Stackd Talent</span>
         </div>
       )}
       <h4 className="text-[24px] leading-[1.05] text-[var(--t-text)] group-hover:text-[var(--t-neon)] transition-colors mb-2 font-[family-name:var(--font-anton)]">
@@ -261,16 +253,17 @@ function OfferCard({ offer, kind, index }: { offer: ServiceOffer; kind: IntakeKi
         onClick={() => quote(kind, offer.name)}
         className="mt-auto self-start font-mono-t text-[12px] font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] group-hover:border-[var(--t-neon)] hover:bg-[var(--t-neon)] hover:text-[#07080A] px-4 py-2.5 rounded-md transition-colors"
       >
-        Get a quote
+        {cta}
+        <span className="sr-only">: {offer.name}</span>
       </button>
     </motion.article>
   )
 }
 
-function DivisionSections() {
+function DivisionSections({ page }: { page: ServicePage }) {
   return (
     <>
-      {SERVICE_DIVISIONS.map((d, di) => (
+      {page.divisions.map((d, di) => (
         <section key={d.id} id={d.id} className="py-20 md:py-28 border-t border-[var(--t-line)] scroll-mt-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
@@ -295,7 +288,7 @@ function DivisionSections() {
                   </h3>
                   <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-[var(--t-line)] border border-[var(--t-line)] rounded-2xl overflow-hidden">
                     {g.offers.map((o, i) => (
-                      <OfferCard key={o.slug} offer={o} kind={d.intake} index={i} />
+                      <OfferCard key={o.slug} offer={o} kind={d.intake} index={i} cta={page.offerCta} />
                     ))}
                     <FillerCard count={g.offers.length} kind={d.intake} />
                   </div>
@@ -309,22 +302,21 @@ function DivisionSections() {
   )
 }
 
-/* ─── Talent, Jobs, Labs ───────────────────────────────────────────── */
+/* ─── Related pages and divisions ──────────────────────────────────── */
 
-function PeopleAndProducts() {
+function Related({ page }: { page: ServicePage }) {
   return (
     <section id="people" className="py-20 md:py-28 border-t border-[var(--t-line)] scroll-mt-28">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-12">
-          <Eyebrow>04 / People and products</Eyebrow>
-          <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)] mb-4">Talent, Jobs and Labs.</h2>
-          <p className="text-[var(--t-muted)] text-lg">
-            The other half of the ecosystem: the people who do the work, the work itself, and the products we build for
-            ourselves.
-          </p>
+          <Eyebrow>
+            0{page.divisions.length + 1} / {page.related.eyebrow}
+          </Eyebrow>
+          <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)] mb-4">{page.related.title}</h2>
+          <p className="text-[var(--t-muted)] text-lg">{page.related.intro}</p>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
-          {PEOPLE_AND_PRODUCTS.map((p) => (
+          {page.related.cards.map((p) => (
             <article key={p.id} className="rounded-2xl border border-[var(--t-line-hi)] bg-[var(--t-surface)] p-6 sm:p-7 flex flex-col">
               <p className="font-mono-t text-[11px] uppercase tracking-[0.16em] text-[var(--t-neon)] mb-3">{p.verb}</p>
               <h3 className="text-[28px] leading-none text-[var(--t-text)] mb-3">{p.name}</h3>
@@ -337,15 +329,19 @@ function PeopleAndProducts() {
                   </li>
                 ))}
               </ol>
-              {p.href ? (
-                <PageLink href={p.href} className={`${btnGhost} mt-auto self-start`}>
-                  {p.cta}
-                </PageLink>
-              ) : (
-                <button onClick={() => quote(p.intake!)} className={`${btnGhost} mt-auto self-start`}>
-                  {p.cta}
-                </button>
-              )}
+              <div className="mt-auto flex flex-wrap gap-3">
+                {p.links.map((l) =>
+                  l.href ? (
+                    <PageLink key={l.label} href={l.href} className={btnGhost}>
+                      {l.label}
+                    </PageLink>
+                  ) : (
+                    <button key={l.label} onClick={() => quote(l.intake!)} className={btnGhost}>
+                      {l.label}
+                    </button>
+                  ),
+                )}
+              </div>
             </article>
           ))}
         </div>
@@ -354,55 +350,15 @@ function PeopleAndProducts() {
   )
 }
 
-/* ─── Quote form ───────────────────────────────────────────────────── */
-
-function Quote() {
-  return (
-    <section id="quote" className="relative py-24 md:py-32 border-t border-[var(--t-line)] overflow-hidden tech-noise scroll-mt-28">
-      <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-center">
-        <div>
-          <Eyebrow>05 / Get a quote</Eyebrow>
-          <h2 className="text-[clamp(52px,7.4vw,108px)] leading-[0.92] text-[var(--t-text)] mb-5">
-            Get a <span className="neon-text">quote.</span>
-          </h2>
-          <p className="text-[var(--t-text)] text-xl md:text-2xl max-w-xl mb-3">Tell us about your project.</p>
-          <p className="text-[var(--t-muted)] text-lg max-w-xl">
-            Pick a service above and it fills in for you, or start from scratch. A real person reads every request and
-            replies within one business day with next steps and a fair, clear quote.
-          </p>
-        </div>
-        <div>
-          <div className="flex items-end justify-between gap-4 mb-4">
-            <div>
-              <p className="font-mono-t text-[11px] uppercase tracking-[0.18em] text-[var(--t-neon)] mb-1">Quote request</p>
-              <p className="text-[22px] sm:text-[26px] leading-tight text-[var(--t-text)] font-[family-name:var(--font-anton)]">
-                Fill it out here
-              </p>
-            </div>
-            <span className="font-mono-t text-[12px] text-[var(--t-muted)] flex items-center gap-2 pb-1">
-              about 2 minutes
-              <span className="text-[var(--t-neon)] text-lg leading-none" aria-hidden="true">
-                &darr;
-              </span>
-            </span>
-          </div>
-          <TerminalForm title="quote-request" intro="Quote request. Answer one question at a time." />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export default function ServicesContent() {
+export default function ServicesContent({ page: id }: { page: keyof typeof SERVICE_PAGES }) {
+  const page = SERVICE_PAGES[id]
   return (
     <>
-      <Hero />
-      <PricingPromise />
-      <JumpBar />
-      <DivisionSections />
-      <PeopleAndProducts />
-      <Quote />
+      <Hero page={page} />
+      {page.showPricing && <PricingPromise />}
+      <JumpBar page={page} />
+      <DivisionSections page={page} />
+      <Related page={page} />
     </>
   )
 }

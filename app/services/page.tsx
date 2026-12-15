@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import TechNav from '@/components/tech/TechNav'
 import ServicesContent from '@/components/tech/ServicesContent'
+import PageClose from '@/components/tech/PageClose'
+import { SERVICE_PAGES } from '@/components/tech/services-data'
 import { TechFooter } from '@/components/tech/TechCTA'
 
-const TITLE = 'Services | Stackd Studios AI'
+const TITLE = 'Services: rescue, quick help and builds | Stackd Studios AI'
 const DESCRIPTION =
-  'Software builds, app rescue, technical talent and training from Stackd Studios AI. Every project is scoped to fit, with a fair, clear quote before work starts.'
+  'Stuck, broken or almost done? Get quick help, a full rescue, or a site or app built for you. Every project gets a clear quote before work starts.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -16,10 +18,11 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="tech-root min-h-screen">
+    <div className="tech-root min-h-screen" data-accent="purple">
       <TechNav />
       <main id="main-content" tabIndex={-1}>
-        <ServicesContent />
+        <ServicesContent page="services" />
+        <PageClose first={SERVICE_PAGES.services.form.first} />
       </main>
       <TechFooter />
     </div>

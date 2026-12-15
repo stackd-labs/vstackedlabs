@@ -33,7 +33,7 @@ const input =
   'w-full rounded-md border border-[var(--t-line-hi)] bg-[#0A0C10] px-4 py-3 text-[15px] text-[var(--t-text)] placeholder:text-[var(--t-dim)] focus:outline-none focus:border-[var(--t-neon)]'
 const label = 'block font-mono-t text-[11px] uppercase tracking-[0.16em] text-[var(--t-muted)] mb-2'
 const button =
-  'inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow disabled:opacity-60'
+  'inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow disabled:opacity-60'
 
 export default function LaunchGuide() {
   const [unlocked, setUnlocked] = useState(false)
@@ -72,7 +72,7 @@ export default function LaunchGuide() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-[var(--t-line-hi)] bg-[var(--t-surface)] p-6 sm:p-10 grid lg:grid-cols-[1fr_1fr] gap-10 items-start">
           <div>
-            <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">06 / Free guide</p>
+            <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">03 / Ship it</p>
             <h2 className="text-[clamp(32px,4.4vw,52px)] leading-[1] text-[var(--t-text)] mb-4">
               Get your free <span className="neon-text">launch guide</span> here.
             </h2>
@@ -108,7 +108,7 @@ export default function LaunchGuide() {
                   href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-neon)] border border-[var(--t-neon)] px-5 py-3 rounded-md hover:shadow-[0_0_24px_rgba(255,216,77,0.35)] transition-shadow"
+                  className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-neon)] border border-[var(--t-neon)] px-5 py-3 rounded-md hover:shadow-[0_0_24px_rgba(var(--accent-rgb),0.35)] transition-shadow"
                 >
                   Join the Discord
                   <span className="sr-only"> (opens in a new tab)</span>
@@ -131,7 +131,7 @@ export default function LaunchGuide() {
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#FFD84D]"
+                  className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]"
                 />
                 <span className="text-[13px] leading-relaxed text-[var(--t-muted)]">{GUIDE_CONSENT_TEXT}</span>
               </label>

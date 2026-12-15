@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import TechNav from '@/components/tech/TechNav'
 import AboutContent from '@/components/tech/AboutContent'
+import PageClose from '@/components/tech/PageClose'
 import { TechFooter } from '@/components/tech/TechCTA'
 
 const TITLE = 'About Stackd Studios AI'
 const DESCRIPTION =
-  'Stackd Studios AI is a technology ecosystem. We build software for clients, rescue apps that broke, train and verify technical talent, connect people with work, and build products of our own.'
+  'We help people building with AI build, rescue and ship their apps, sites and games. Meet Stackd Studios AI: how we work, what we do and why we exist.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,6 +21,7 @@ export default function AboutPage() {
       <TechNav />
       <main id="main-content" tabIndex={-1}>
         <AboutContent />
+        <PageClose />
       </main>
       <TechFooter />
     </div>

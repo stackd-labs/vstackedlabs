@@ -3,30 +3,30 @@
 import { motion } from 'framer-motion'
 import { COMMUNITY_ROWS, DISCORD_URL } from './data'
 
-export default function Community() {
+export default function Community({ num }: { num?: number }) {
   return (
     <section id="community" className="relative py-24 md:py-32 border-t border-[var(--t-line)] overflow-hidden scroll-mt-16">
       <div
         className="absolute left-[-200px] top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.08), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.08), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_1.15fr] gap-14 items-center">
         <div>
-          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">05 / Community</p>
+          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">{num ? `0${num} / ` : ''}Community</p>
           <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)] mb-5">
-            Build with AI. <span className="neon-text">Not alone.</span>
+            Build with us. <span className="neon-text">Not alone.</span>
           </h2>
           <p className="text-[var(--t-muted)] text-lg leading-relaxed mb-8 max-w-xl">
-            Join the Stackd Discord. Get unstuck, share what you&apos;re making, and learn alongside people who&apos;ve
-            been there.
+            We are developers who use AI to assist the work, not replace it. Join the Stackd Discord to get unstuck,
+            share what you&apos;re making, and learn alongside people who&apos;ve been there.
           </p>
 
           <a
             href={DISCORD_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow"
+            className="inline-block font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow"
           >
             Join the Discord
             <span className="sr-only"> (opens in a new tab)</span>

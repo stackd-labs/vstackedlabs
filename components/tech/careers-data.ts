@@ -1,4 +1,4 @@
-// Open roles for /careers, rewritten 2026-10-08 to fit the Build it. Fix it. Scale it. site
+// Open roles for /careers, rewritten 2026-10-08 to fit the Build it. Fix it. Ship it. site
 // (Chanel approved the 10-role lineup plus Creator and Outreach Partner). Each role names the
 // division it serves. Edit roles here and the page follows.
 

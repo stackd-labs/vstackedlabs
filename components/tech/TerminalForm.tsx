@@ -10,7 +10,7 @@ import { CONTACT_KINDS, KIND_CHOICES, KIND_STEP, STEPS, isKind, type IntakeKind,
  * time (e.g. the role someone clicked Apply on); `anchor` is the id of the section holding the form.
  */
 export function openIntake(kind?: IntakeKind, prefill: Record<string, string> = {}, anchor = 'contact') {
-  window.dispatchEvent(new CustomEvent('stackd:intent', { detail: { kind, prefill } }))
+  window.dispatchEvent(new CustomEvent('stackd:intent', { detail: { kind, prefill, anchor } }))
   // Scroll after the form has re-rendered and taken focus; focusing mid-scroll cancels a smooth scroll.
   setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }), 60)
 }
@@ -36,11 +36,14 @@ export default function TerminalForm({
   kinds = CONTACT_KINDS,
   title = 'contact-form',
   intro = 'Contact form. Answer one question at a time.',
+  anchor = 'contact',
 }: {
   /** Which request types the first question offers, in this order. */
   kinds?: IntakeKind[]
   title?: string
   intro?: string
+  /** The section this form sits in. A page can hold two forms; only the one openIntake aims at reacts. */
+  anchor?: string
 }) {
   const guard = useSpamGuard()
   const [kind, setKind] = useState<IntakeKind | null>(null)
@@ -98,7 +101,8 @@ export default function TerminalForm({
 
   useEffect(() => {
     function onIntent(e: Event) {
-      const { kind: k, prefill } = ((e as CustomEvent).detail ?? {}) as { kind?: unknown; prefill?: Record<string, string> }
+      const { kind: k, prefill, anchor: target = 'contact' } = ((e as CustomEvent).detail ?? {}) as { kind?: unknown; prefill?: Record<string, string>; anchor?: string }
+      if (target !== anchor) return
       if (isKind(k)) start(k, prefill)
       else {
         touched.current = true
@@ -107,7 +111,7 @@ export default function TerminalForm({
     }
     window.addEventListener('stackd:intent', onIntent)
     return () => window.removeEventListener('stackd:intent', onIntent)
-  }, [start, focusCurrent])
+  }, [start, focusCurrent, anchor])
 
   function advance(value: string) {
     touched.current = true
@@ -200,7 +204,7 @@ export default function TerminalForm({
   const total = steps.length
 
   return (
-    <div className="rounded-xl border border-[var(--t-line-hi)] bg-[#0A0C10] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,216,77,0.06)] overflow-hidden">
+    <div className="rounded-xl border border-[var(--t-line-hi)] bg-[#0A0C10] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(var(--accent-rgb),0.06)] overflow-hidden">
       {/* Title bar */}
       <div className="flex items-center justify-between gap-3 px-4 h-10 border-b border-[var(--t-line)] bg-[var(--t-surface)]">
         <div className="flex gap-1.5" aria-hidden="true">
@@ -249,7 +253,7 @@ export default function TerminalForm({
           {/* Current prompt */}
           {phase === 'asking' && step && (
             <div className="mt-3">
-              <label id={`intake-label-${step.key}`} htmlFor={`intake-${step.key}`} className="block mb-2">
+              <label id={`${anchor}-label-${step.key}`} htmlFor={`${anchor}-${step.key}`} className="block mb-2">
                 <span className="text-[var(--t-neon)]">? </span>
                 <span className="text-[var(--t-text)] font-bold">{step.prompt}</span>
                 {step.optional && <span className="text-[var(--t-dim)]"> (optional, Enter to skip)</span>}
@@ -258,18 +262,18 @@ export default function TerminalForm({
               {step.type === 'choice' ? (
                 <div
                   ref={choiceRef}
-                  id={`intake-${step.key}`}
+                  id={`${anchor}-${step.key}`}
                   role="listbox"
-                  aria-labelledby={`intake-label-${step.key}`}
+                  aria-labelledby={`${anchor}-label-${step.key}`}
                   tabIndex={0}
                   onKeyDown={onChoiceKey}
-                  aria-activedescendant={`opt-${step.key}-${cursor}`}
+                  aria-activedescendant={`${anchor}-opt-${step.key}-${cursor}`}
                   className="flex flex-col gap-0.5 outline-none rounded focus-visible:ring-1 focus-visible:ring-[var(--t-line-hi)]"
                 >
                   {step.choices!.map((c, i) => (
                     <button
                       key={c.value}
-                      id={`opt-${step.key}-${i}`}
+                      id={`${anchor}-opt-${step.key}-${i}`}
                       type="button"
                       role="option"
                       aria-selected={i === cursor}
@@ -287,9 +291,9 @@ export default function TerminalForm({
               ) : step.type === 'long' ? (
                 <textarea
                   ref={inputRef}
-                  id={`intake-${step.key}`}
+                  id={`${anchor}-${step.key}`}
                   aria-invalid={Boolean(error)}
-                  aria-describedby={error ? 'intake-error' : undefined}
+                  aria-describedby={error ? `${anchor}-error` : undefined}
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
                   onKeyDown={onInputKey}
@@ -303,9 +307,9 @@ export default function TerminalForm({
                   <span className="text-[var(--t-neon)]" aria-hidden="true">&gt;</span>
                   <input
                     ref={inputRef}
-                    id={`intake-${step.key}`}
+                    id={`${anchor}-${step.key}`}
                     aria-invalid={Boolean(error)}
-                    aria-describedby={error ? 'intake-error' : undefined}
+                    aria-describedby={error ? `${anchor}-error` : undefined}
                     type={step.type === 'email' ? 'email' : step.type === 'url' ? 'url' : 'text'}
                     autoComplete={step.key === 'name' ? 'name' : step.key === 'email' ? 'email' : 'off'}
                     value={draft}
@@ -345,7 +349,7 @@ export default function TerminalForm({
             </div>
           )}
 
-          <p id="intake-error" role="alert" aria-live="assertive" className="mt-3 text-[var(--t-red)] min-h-[1.5em]">
+          <p id={`${anchor}-error`} role="alert" aria-live="assertive" className="mt-3 text-[var(--t-red)] min-h-[1.5em]">
             {error && `ERR  ${error}`}
           </p>
         </div>
@@ -368,7 +372,7 @@ export default function TerminalForm({
             <button
               type="button"
               onClick={() => advance(draft)}
-              className="text-[12px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2 rounded-md hover:shadow-[0_0_20px_rgba(255,216,77,0.5)]"
+              className="text-[12px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2 rounded-md hover:shadow-[0_0_20px_rgba(var(--accent-rgb),0.5)]"
             >
               {step?.optional && !draft.trim() ? 'Skip' : 'Continue'}
             </button>
@@ -379,7 +383,7 @@ export default function TerminalForm({
               type="button"
               onClick={send}
               disabled={phase === 'sending'}
-              className="text-[12px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2 rounded-md hover:shadow-[0_0_20px_rgba(255,216,77,0.5)] disabled:opacity-60"
+              className="text-[12px] font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-4 py-2 rounded-md hover:shadow-[0_0_20px_rgba(var(--accent-rgb),0.5)] disabled:opacity-60"
             >
               $ run
             </button>

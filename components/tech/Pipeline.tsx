@@ -35,11 +35,11 @@ export default function Pipeline() {
     <section id="pipeline" className="t-yellow-band relative py-24 md:py-32 border-t border-[var(--t-line)] scroll-mt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
-          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">04 / How it connects</p>
+          <p className="font-mono-t text-[12px] uppercase tracking-[0.2em] text-[var(--t-neon)] mb-4">05 / How it connects</p>
           <h2 className="text-[clamp(36px,5.2vw,64px)] leading-[1] text-[var(--t-text)] mb-4">Every division feeds the next.</h2>
           <p className="text-[var(--t-muted)] text-lg">
-            We are not six separate businesses. People learn with us, their skills get verified, they take on real
-            work, and that work builds and rescues software for clients and for our own products.
+            Learn and Talent work as a pair: people build real things, their skills get verified, and they get matched
+            to real work. That work builds, rescues and ships projects, and what we learn goes into our own.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export default function Pipeline() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.45, delay: i * 0.12 }}
-                className="lg:flex-1 rounded-xl border border-[var(--t-line-hi)] bg-[var(--t-surface)] p-5 hover:border-[var(--t-neon)] hover:shadow-[0_0_24px_rgba(255,216,77,0.25)] transition-all"
+                className="lg:flex-1 rounded-xl border border-[var(--t-line-hi)] bg-[var(--t-surface)] p-5 hover:border-[var(--t-neon)] hover:shadow-[0_0_24px_rgba(var(--accent-rgb),0.25)] transition-all"
               >
                 <div className="font-mono-t text-[11px] text-[var(--t-dim)] mb-2">node.0{i + 1}</div>
                 <div className="text-[24px] leading-none text-[var(--t-text)] mb-2 font-[family-name:var(--font-anton)]">{step.name}</div>

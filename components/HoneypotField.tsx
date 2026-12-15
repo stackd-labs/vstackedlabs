@@ -1,16 +1,17 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { HONEYPOT_NAME } from '@/lib/spam-guard'
 
 // Hidden from people, screen readers and keyboard users. Bots fill every field.
 // See lib/spam-guard.ts for why the name and label are meaningless.
 export function HoneypotField({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const id = useId() // several forms can share a page
   return (
     <div aria-hidden="true" style={{ display: 'none' }}>
-      <label htmlFor={HONEYPOT_NAME}>Leave this blank</label>
+      <label htmlFor={id}>Leave this blank</label>
       <input
-        id={HONEYPOT_NAME}
+        id={id}
         name={HONEYPOT_NAME}
         type="text"
         tabIndex={-1}

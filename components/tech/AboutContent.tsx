@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import PageLink from './PageLink'
 import ContactLink from './ContactLink'
 import StackaCam from './StackaCam'
-import { TAGLINE, TAGLINE_TEXT, TECH_DIVISIONS } from './data'
+import { DEVELOPERS_FIRST, MISSION, TAGLINE, TAGLINE_TEXT, TECH_DIVISIONS } from './data'
 
 // /about. Company voice ("we"), nothing founder-specific (Chanel, 2026-10-07).
 
@@ -42,7 +42,7 @@ const STACK: [string, string[]][] = [
 ]
 
 const btnPrimary =
-  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow'
+  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow'
 const btnGhost =
   'font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] hover:border-[var(--t-neon)] hover:text-[var(--t-neon)] px-6 py-4 rounded-md transition-colors'
 
@@ -79,7 +79,7 @@ function Hero() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.14), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.14), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
@@ -97,15 +97,14 @@ function Hero() {
             We are <span className="neon-text">Stackd.</span>
           </motion.h1>
           <p className="text-[var(--t-muted)] text-lg md:text-xl leading-relaxed max-w-xl">
-            We are a technology ecosystem. We build technology for clients, rescue technology that is broken or poorly
-            built, develop and manage technical talent, connect people with work, train builders, and develop our own
-            products.
+            {MISSION} You do not have to be a developer yet, and you do not have to figure it out alone.
           </p>
+          <p className="mt-4 text-[var(--t-text)] text-lg md:text-xl leading-relaxed max-w-xl">{DEVELOPERS_FIRST}</p>
         </div>
         <TerminalCard title="stackd --about">
           <K>name</K>: <V>Stackd Studios AI</V>{'\n'}
-          <K>type</K>: <V>technology ecosystem</V>{'\n'}
-          <K>functions</K>: [<V>build</V>, <V>fix</V>, <V>scale</V>]{'\n'}
+          <K>type</K>: <V>help for people building with AI</V>{'\n'}
+          <K>functions</K>: [<V>build</V>, <V>fix</V>, <V>ship</V>]{'\n'}
           <K>divisions</K>: <V>{TECH_DIVISIONS.length}</V>{'\n'}
           <K>team</K>: <V>remote, United States</V>{'\n'}
           <K>ai</K>: <V>underneath everything</V> <D># never the label</D>{'\n'}
@@ -138,26 +137,26 @@ function Why() {
         </div>
         <div className="flex flex-col gap-5 text-[var(--t-muted)] text-lg leading-relaxed">
           <p>
-            AI is creating millions of new builders at the same moment companies are running out of technical capacity.
-            More software is being started than ever, and more of it is stalling, breaking or never shipping.
+            AI has made builders out of people who never thought they could be. More apps, sites and games are being
+            started than ever, and more of them are stalling, breaking or never shipping.
           </p>
           <p>
-            We serve both sides of that. Companies get software built, rescued and staffed. Builders get trained,
-            verified and connected with real work. The work one side needs is the work the other side is learning to do.
+            That last stretch is what we are here for. We teach people to build, rescue what breaks, and help it get out
+            the door. People who want to go further get their skills verified and matched to real work.
           </p>
           <p>
-            We run our own products too, so every system we ship for a client has been pressure-tested in a live
-            business first, usually one of ours.
+            We also build software for companies, run our own products in Labs, and make and publish games with a
+            community of creators in Stackd Interactive.
           </p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
-        <figure className="t-yellow-band relative rounded-2xl border border-[var(--t-line-hi)] p-8 sm:p-12 overflow-hidden shadow-[0_0_60px_rgba(255,216,77,0.18)]">
+        <figure className="t-yellow-band relative rounded-2xl border border-[var(--t-line-hi)] p-8 sm:p-12 overflow-hidden shadow-[0_0_60px_rgba(var(--accent-rgb),0.18)]">
           <div className="tech-grid-fine absolute inset-0 pointer-events-none" aria-hidden="true" />
           <p className="relative font-mono-t text-[11px] uppercase tracking-[0.2em] text-[var(--t-dim)] mb-6">mission.md</p>
           <blockquote className="relative text-[clamp(24px,3.2vw,40px)] leading-[1.25] text-[var(--t-text)] border-l-[3px] border-[var(--t-neon)] pl-6 sm:pl-8 max-w-5xl">
-            We build technology that works, fix technology that does not, and grow the people who build it.
+            {MISSION}
           </blockquote>
           <figcaption className="relative mt-6 pl-6 sm:pl-8 flex flex-wrap gap-x-5 gap-y-1 text-[clamp(20px,2.4vw,28px)] uppercase font-[family-name:var(--font-anton)]">
             {TAGLINE.map((t, i) => (
@@ -289,7 +288,7 @@ function Close() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute left-1/2 bottom-[-300px] -translate-x-1/2 w-[1000px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.16), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.16), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -300,7 +299,7 @@ function Close() {
           Build with us, or work <span className="neon-text">with us.</span>
         </h2>
         <p className="text-[var(--t-muted)] text-lg md:text-xl max-w-2xl mx-auto mb-10">
-          Have something to build or fix? Contact us. Want to join the network? See our open roles.
+          Have something to build, fix or ship? Contact us. Want to join the network? See our open roles.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <ContactLink className={btnPrimary}>Contact us</ContactLink>

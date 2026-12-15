@@ -43,7 +43,7 @@ export default function CursorGlow() {
       ref={glowRef}
       className="pointer-events-none fixed top-0 left-0 z-[9999] w-[400px] h-[400px] rounded-full"
       style={{
-        background: 'radial-gradient(circle, rgba(232,197,71,0.07) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(var(--accent-rgb),0.07) 0%, transparent 70%)',
         filter: 'blur(20px)',
         willChange: 'transform',
         transition: 'opacity 0.3s',

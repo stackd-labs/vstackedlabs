@@ -5,7 +5,7 @@ import ScrollProgress from '@/components/ScrollProgress'
 import CursorGlow from '@/components/CursorGlow'
 import ToastProvider from '@/components/ToastProvider'
 import { CartProvider } from '@/components/CartContext'
-import { DISCORD_URL, TAGLINE_TEXT } from '@/components/tech/data'
+import { DISCORD_URL, MISSION, TAGLINE_TEXT } from '@/components/tech/data'
 
 const anton = Anton({
   weight: '400',
@@ -30,9 +30,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 // Site-wide copy for search engines and link previews. Tagline comes from the homepage constant.
 const SITE_TITLE = `Stackd Studios AI: ${TAGLINE_TEXT}`
-const SITE_SHORT = `A technology ecosystem. ${TAGLINE_TEXT}`
+const SITE_SHORT = `${TAGLINE_TEXT} ${MISSION}`
 const SITE_DESCRIPTION =
-  'Stackd Studios AI is a technology ecosystem. We build software for clients, rescue apps that are broken or poorly built, train and verify technical talent, connect people with work, and build products of our own.'
+  `${MISSION} Training, app rescue, launch help, a builder community and a game publishing collective.`
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.stackdstudiosai.com'),
@@ -42,7 +42,9 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    'technology ecosystem',
+    'learn to build apps with AI',
+    'ship my app',
+    'game publishing collective',
     'custom software development',
     'MVP development',
     'web and mobile app development',
@@ -180,9 +182,9 @@ export default function RootLayout({
                     name: 'Services',
                     itemListElement: [
                       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Build: custom software, MVPs, AI tools and automations' } },
-                      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Rescue: fixing broken, abandoned or AI-generated apps' } },
+                      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Rescue: fixing broken, stuck or AI-generated apps, sites and games' } },
                       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Talent: verified technical talent' } },
-                      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Learn: training for builders' } },
+                      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Stackd Learn: training for people building with AI' } },
                     ],
                   },
                 },

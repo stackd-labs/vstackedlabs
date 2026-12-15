@@ -6,14 +6,14 @@ import CommandPalette from '@/components/tech/CommandPalette'
 import DivisionMatrix from '@/components/tech/DivisionMatrix'
 import Diagnostics from '@/components/tech/Diagnostics'
 import Pipeline from '@/components/tech/Pipeline'
-import Community from '@/components/tech/Community'
+import PageClose from '@/components/tech/PageClose'
 import LaunchGuide from '@/components/tech/LaunchGuide'
-import { TechCTA, TechFooter } from '@/components/tech/TechCTA'
-import { TAGLINE_TEXT } from '@/components/tech/data'
+import { TechFooter } from '@/components/tech/TechCTA'
+import { MISSION, TAGLINE_TEXT } from '@/components/tech/data'
 
 const TITLE = `Stackd Studios AI: ${TAGLINE_TEXT}`
 const DESCRIPTION =
-  'Stackd is a technology ecosystem. We build software for clients, rescue apps that broke, train and verify technical talent, connect people with work, and build products of our own.'
+  `${MISSION} Training, app rescue, launch help, a builder community and a game publishing collective.`
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,12 +30,11 @@ export default function HomePage() {
         <TechHero />
         <StackTicker />
         <CommandPalette />
-        <DivisionMatrix />
         <Diagnostics />
-        <Pipeline />
-        <Community />
         <LaunchGuide />
-        <TechCTA />
+        <DivisionMatrix />
+        <Pipeline />
+        <PageClose from={6} />
       </main>
       <TechFooter />
     </div>

@@ -9,7 +9,7 @@ import { AFFILIATE_FIT, ROLES, VALUES, type Role, type RoleTrack } from './caree
 const TRACKS: ('All' | RoleTrack)[] = ['All', 'Engineering', 'Design', 'Product', 'Operations', 'Education', 'Growth']
 
 const btnPrimary =
-  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow'
+  'font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-4 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow'
 const btnGhost =
   'font-mono-t text-sm font-bold uppercase tracking-[0.1em] text-[var(--t-text)] border border-[var(--t-line-hi)] hover:border-[var(--t-neon)] hover:text-[var(--t-neon)] px-6 py-4 rounded-md transition-colors'
 
@@ -61,7 +61,7 @@ function Hero() {
       <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
       <div
         className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.14), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.14), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-20 grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center">
@@ -289,7 +289,7 @@ function Affiliate() {
     <section id="affiliate" className="t-yellow-band relative py-20 md:py-28 border-t border-[var(--t-line)] overflow-hidden scroll-mt-16">
       <div
         className="absolute left-[-200px] top-1/2 -translate-y-1/2 w-[640px] h-[640px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.08), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.08), transparent)' }}
         aria-hidden="true"
       />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -356,7 +356,7 @@ function Apply() {
                 alt="Stacka, the Stackd robot mascot, giving a peace sign"
                 width={791}
                 height={1200}
-                className="w-full h-auto drop-shadow-[0_20px_40px_rgba(255,216,77,0.18)]"
+                className="w-full h-auto drop-shadow-[0_20px_40px_rgba(var(--accent-rgb),0.18)]"
               />
             </div>
             <div className="relative mb-16 rounded-xl rounded-bl-none border border-[var(--t-line-hi)] bg-[var(--t-surface)] px-4 py-3 max-w-[240px]">
@@ -386,6 +386,7 @@ function Apply() {
           <TerminalForm
             kinds={['talent', 'affiliate']}
             title="application"
+            anchor="apply"
             intro="Application. Answer one question at a time."
           />
         </div>

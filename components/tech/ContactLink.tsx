@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, type ReactNode, type MouseEvent } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation'
 import { openIntake } from './TerminalForm'
 
-// Every "Contact us" on the site goes through ContactLink, so they all land on the homepage
+// Every "Contact us" on the site goes through ContactLink, so they all land on the
 // contact FORM (not just the section heading) and put focus in it.
 //
 // Next's own hash scrolling fires before the homepage finishes laying out (animated sections,
-// images), so it lands short. Instead: on the homepage we scroll ourselves; from any other page we
+// images), so it lands short. Instead: every page with the form (see PageClose) scrolls itself; from any other page we
 // navigate to /#contact and ContactAnchor (wrapped around the form) finishes the scroll on arrival.
 
 export const CONTACT_ID = 'contact'
@@ -22,7 +22,6 @@ export default function ContactLink({
   className?: string
   onClick?: () => void
 }) {
-  const pathname = usePathname()
   const router = useRouter()
   return (
     <a
@@ -31,7 +30,7 @@ export default function ContactLink({
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
         e.preventDefault()
         onClick?.()
-        if (pathname === '/') openIntake(undefined, {}, CONTACT_ID)
+        if (document.getElementById(CONTACT_ID)) openIntake(undefined, {}, CONTACT_ID)
         else router.push(`/#${CONTACT_ID}`, { scroll: false })
       }}
     >
@@ -40,10 +39,10 @@ export default function ContactLink({
   )
 }
 
-/** Wraps the homepage contact form so links can land on the form itself. */
+/** Wraps the contact form so links can land on the form itself. */
 export function ContactAnchor({ children }: { children: ReactNode }) {
   return (
-    <div id={CONTACT_ID} className="scroll-mt-24">
+    <div id={CONTACT_ID} className="scroll-mt-32">
       {children}
     </div>
   )

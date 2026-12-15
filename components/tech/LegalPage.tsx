@@ -1,4 +1,5 @@
 import TechNav from './TechNav'
+import PageClose from './PageClose'
 import { TechFooter } from './TechCTA'
 import { legalSlug as slug } from '@/lib/legal/slug'
 
@@ -39,7 +40,7 @@ export default function LegalPage({
           <div className="tech-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div
             className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(closest-side, rgba(255,216,77,0.12), transparent)' }}
+            style={{ background: 'radial-gradient(closest-side, rgba(var(--accent-rgb),0.12), transparent)' }}
             aria-hidden="true"
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
@@ -110,6 +111,7 @@ export default function LegalPage({
             </article>
           </div>
         </section>
+        <PageClose />
       </main>
       <TechFooter />
     </div>

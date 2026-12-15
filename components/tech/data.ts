@@ -1,9 +1,16 @@
+import type { IntakeKind } from './intake-steps'
+
 // Homepage copy for the dark-tech rebuild. Mockup stage: once the direction is approved,
 // the division entries move into lib/divisions.ts (the site's single source of truth).
 
 /** The three-part tagline. Change the third verb here and every page, tile and title follows. */
-export const TAGLINE = ['Build it.', 'Fix it.', 'Scale it.'] as const
+export const TAGLINE = ['Build it.', 'Fix it.', 'Ship it.'] as const
 export const TAGLINE_TEXT = TAGLINE.join(' ')
+
+/** Who we are in one sentence (Chanel, 2026-12-15). Metadata, footer, About and search read this. */
+export const MISSION = 'We help people building with AI build, rescue and ship their apps, sites and games.'
+/** How we use AI. Shown under the opening line on the homepage and About. */
+export const DEVELOPERS_FIRST = 'We are developers first. AI assists the work, and people make the decisions.'
 
 /** The ONE Discord invite. Footer, Community section, search and JSON-LD all read this. */
 export const DISCORD_URL = 'https://discord.gg/3CYtcjavfd'
@@ -26,7 +33,7 @@ export const COMMUNITY_ROWS = [
   { name: 'Resources', note: 'Prompts, templates, and tutorials the community actually uses.' },
 ] as const
 
-export type Verb = 'BUILD' | 'FIX' | 'SCALE'
+export type Verb = 'BUILD' | 'FIX' | 'SHIP'
 
 export interface TechDivision {
   id: string
@@ -43,8 +50,8 @@ export const TECH_DIVISIONS: TechDivision[] = [
     id: 'build',
     name: 'Stackd Build',
     verb: 'BUILD',
-    tagline: 'Client software, from first MVP to fractional team.',
-    covers: ['MVPs', 'Web and mobile apps', 'AI tools and agents', 'Automations', 'SaaS', 'Fractional teams'],
+    tagline: 'Apps, sites, AI tools and automations, for builders and for companies.',
+    covers: ['Websites', 'MVPs', 'Web and mobile apps', 'AI tools and agents', 'Automations', 'Company teams'],
     status: 'Accepting projects',
     live: true,
   },
@@ -52,36 +59,27 @@ export const TECH_DIVISIONS: TechDivision[] = [
     id: 'rescue',
     name: 'Stackd Rescue',
     verb: 'FIX',
-    tagline: 'Broken, abandoned or AI-generated apps made shippable.',
-    covers: ['Vibe-coded apps', 'Security', 'Database', 'Auth and payments', 'Deploys', 'Cost and performance'],
+    tagline: 'Broken, stuck or AI-generated projects made ready to ship.',
+    covers: ['Vibe-coded apps', 'Sites', 'Games', 'Security', 'Auth and payments', 'Deploys'],
     status: 'Intake open',
+    live: true,
+  },
+  {
+    id: 'learn',
+    name: 'Stackd Learn',
+    verb: 'BUILD',
+    tagline: 'Training where you build something real and finish it.',
+    covers: ['Beginners', 'Vibe coders', 'AI builders', 'Developers', 'Career changers', 'Teens to seniors'],
+    status: 'Cohorts forming',
     live: true,
   },
   {
     id: 'talent',
     name: 'Stackd Talent',
-    verb: 'SCALE',
-    tagline: 'A network of builders with verified skills, not just resumes.',
-    covers: ['Contractors', 'Freelancers', 'Specialists', 'Apprentices', 'Interns', 'Partners'],
+    verb: 'SHIP',
+    tagline: 'Where Learn leads: verified skills, matched to real work from clients, Stackd and our partners.',
+    covers: ['Full-time', 'Part-time', 'Contract', 'Freelance', 'Micro-gigs', 'Apprenticeships', 'Internships'],
     status: 'Applications open',
-    live: true,
-  },
-  {
-    id: 'jobs',
-    name: 'Stackd Jobs',
-    verb: 'SCALE',
-    tagline: 'Real work from clients, Stackd and our partners.',
-    covers: ['Full-time', 'Part-time', 'Contract', 'Freelance', 'Micro-gigs'],
-    status: 'Board in development',
-    live: false,
-  },
-  {
-    id: 'learn',
-    name: 'Stackd Learn',
-    verb: 'SCALE',
-    tagline: 'Training that ends in verified skills on your profile.',
-    covers: ['Beginners', 'Developers', 'AI builders', 'Vibe coders', 'Career changers', 'Teens to seniors'],
-    status: 'Cohorts forming',
     live: true,
   },
   {
@@ -89,8 +87,17 @@ export const TECH_DIVISIONS: TechDivision[] = [
     name: 'Stackd Labs',
     verb: 'BUILD',
     tagline: 'Products we own and incubate, kept apart from client work.',
-    covers: ['SaaS', 'AI tools', 'Games', 'Experiments'],
+    covers: ['SaaS', 'AI tools', 'Experiments'],
     status: 'Shipping',
+    live: true,
+  },
+  {
+    id: 'interactive',
+    name: 'Stackd Interactive',
+    verb: 'SHIP',
+    tagline: 'The games side of Labs. Small teams make games together and publish them as one release.',
+    covers: ['Game publishing', 'Pods', 'Guilds', 'Pitch nights', 'Playtests', 'Gameathons'],
+    status: 'Open for pitches',
     live: true,
   },
 ]
@@ -103,62 +110,71 @@ export interface Door {
   summary: string
   steps: string[]
   cta: string
+  /** Where the button goes: a page or section, or a path of the contact form. */
+  href?: string
+  intake?: IntakeKind
 }
 
 export const DOORS: Door[] = [
   {
-    id: 'build',
-    command: 'stackd build --new',
-    label: 'I have something to build',
-    routesTo: 'Stackd Build',
-    summary: 'An app, an MVP, an AI tool or an automation that does not exist yet.',
-    steps: ['Tell us what you want built', 'We scope it with you on a 15-minute call', 'We build, test and hand it over'],
-    cta: 'Start a build',
+    id: 'learn',
+    command: 'stackd learn --start',
+    label: 'I am learning to build with AI',
+    routesTo: 'Stackd Learn',
+    summary: 'You have an idea and an AI tool. We help you turn it into something real that you understand.',
+    steps: ['Pick a program or bring your own project', 'Build it with support along the way', 'Finish with something live and skills we have verified'],
+    cta: 'See how to learn',
+    href: '/learn',
   },
   {
     id: 'rescue',
-    command: 'stackd rescue --app <url>',
-    label: 'My app is broken',
+    command: 'stackd rescue --project mine',
+    label: 'My project is broken or stuck',
     routesTo: 'Stackd Rescue',
-    summary: 'Bugs, failed deploys, security holes, runaway costs, or a project someone walked away from.',
-    steps: ['Send us the app, repo and stack', 'We audit it and rate every finding', 'You get a rescue plan and a quote'],
+    summary: 'An app, site or game that throws errors, will not deploy, has security holes, or stalled before the finish line.',
+    steps: ['Show us what you have, live or not', 'We check it and rank what is wrong', 'You get a rescue plan and a quote'],
     cta: 'Request a rescue',
+    intake: 'rescue',
+  },
+  {
+    id: 'ship',
+    command: 'stackd ship --check',
+    label: 'I am almost ready to launch',
+    routesTo: 'Free launch guide',
+    summary: 'It works on your machine. Make sure it is safe and ready before real people use it.',
+    steps: ['Get the free launch checklist', 'Fix what it finds, or send it to us', 'Put it out into the world'],
+    cta: 'Get the launch guide',
+    href: '/#launch-guide',
+  },
+  {
+    id: 'interactive',
+    command: 'stackd interactive --pitch',
+    label: 'I want to make games with people',
+    routesTo: 'Stackd Interactive',
+    summary: 'Join a small team, make a game together and publish it alongside everyone else in the season.',
+    steps: ['Pitch a game or raise your hand for a role', 'Build it with a pod', 'Publish it together on release day'],
+    cta: 'Visit Interactive',
+    href: '/interactive',
   },
   {
     id: 'talent',
     command: 'stackd talent --apply',
     label: 'I want to work with Stackd',
-    routesTo: 'Stackd Talent + Jobs',
-    summary: 'Contract, freelance, part-time or full-time work for builders, designers and specialists.',
-    steps: ['Apply with your skills and your work', 'We verify what you can actually do', 'We match you to real projects'],
-    cta: 'Apply to the network',
-  },
-  {
-    id: 'hire',
-    command: 'stackd talent --hire',
-    label: 'I need technical people',
     routesTo: 'Stackd Talent',
-    summary: 'Verified builders for a project, a sprint or an ongoing seat on your team.',
-    steps: ['Tell us the role and the skills', 'We shortlist people with verified skills', 'You approve every match'],
-    cta: 'Find talent',
+    summary: 'Full-time, part-time, contract, freelance and micro-gig work for builders, designers and specialists.',
+    steps: ['Apply with your skills and your work', 'We verify what you can actually do', 'We match you to real work'],
+    cta: 'Apply to the network',
+    intake: 'talent',
   },
   {
-    id: 'learn',
-    command: 'stackd learn --start',
-    label: 'I want to learn to build',
-    routesTo: 'Stackd Learn',
-    summary: 'For beginners, developers, vibe coders, career changers, teens, adults and seniors.',
-    steps: ['Pick a program', 'Build real projects as you go', 'Finish with skills we have verified'],
-    cta: 'Join a cohort',
-  },
-  {
-    id: 'labs',
-    command: 'stackd labs --ls',
-    label: 'Show me what you make',
-    routesTo: 'Stackd Labs',
-    summary: 'The software, AI tools and games we build and run ourselves.',
-    steps: ['Browse what we are shipping', 'Try a live demo', 'Join a waitlist or buy'],
-    cta: 'See Labs',
+    id: 'companies',
+    command: 'stackd companies --list',
+    label: 'I need this for my company',
+    routesTo: 'For companies',
+    summary: 'Software built for your business, AI tools for your team, or technical people to join it.',
+    steps: ['Tell us the problem or the role', 'We scope it with you on a 15-minute call', 'You get a clear written quote'],
+    cta: 'See company services',
+    href: '/companies',
   },
 ]
 
@@ -182,8 +198,7 @@ export const RESCUE_CHECKS = [
 /** The ecosystem loop, in order. */
 export const PIPELINE = [
   { id: 'learn', name: 'Learn', note: 'People train on real projects' },
-  { id: 'talent', name: 'Talent', note: 'Skills get verified, not claimed' },
-  { id: 'jobs', name: 'Jobs', note: 'Verified people meet real work' },
-  { id: 'work', name: 'Build + Rescue', note: 'Client software gets built and fixed' },
-  { id: 'labs', name: 'Labs', note: 'What we learn becomes our own products' },
+  { id: 'talent', name: 'Talent', note: 'Skills get verified, then matched to real work' },
+  { id: 'work', name: 'Build + Rescue', note: 'Real projects get built, fixed and shipped' },
+  { id: 'labs', name: 'Labs', note: 'What we learn becomes our own products and games' },
 ]

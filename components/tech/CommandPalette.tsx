@@ -3,9 +3,12 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { DOORS } from './data'
+import PageLink from './PageLink'
 import { openIntake } from './TerminalForm'
 import StackaCam from './StackaCam'
-import type { IntakeKind } from './intake-steps'
+
+const CTA =
+  'mt-auto self-start font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-3.5 rounded-md hover:shadow-[0_0_32px_rgba(var(--accent-rgb),0.6)] transition-shadow'
 
 export default function CommandPalette() {
   const [active, setActive] = useState(0)
@@ -112,16 +115,22 @@ export default function CommandPalette() {
                     </li>
                   ))}
                 </ol>
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    openIntake(door.id === 'labs' ? 'other' : (door.id as IntakeKind))
-                  }}
-                  className="mt-auto self-start font-mono-t text-sm font-bold uppercase tracking-[0.1em] bg-[var(--t-neon)] text-[#07080A] px-6 py-3.5 rounded-md hover:shadow-[0_0_32px_rgba(255,216,77,0.6)] transition-shadow"
-                >
-                  {door.cta}
-                </a>
+                {door.href ? (
+                  <PageLink href={door.href} className={CTA}>
+                    {door.cta}
+                  </PageLink>
+                ) : (
+                  <a
+                    href="#contact"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      openIntake(door.intake)
+                    }}
+                    className={CTA}
+                  >
+                    {door.cta}
+                  </a>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
