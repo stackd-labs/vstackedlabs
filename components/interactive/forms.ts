@@ -31,7 +31,7 @@ const EMAIL: Field = { key: 'email', label: 'Email', type: 'email', max: 254, pl
 export const FORMS: Record<Topic, FormDef> = {
   pitch: {
     title: 'Pitch a game',
-    intro: 'Short is good. You can explain the rest on pitch night.',
+    intro: 'Short is good. You can explain the rest on pitch night. You need to be 18 or older to pitch.',
     submit: 'Send my pitch',
     done: 'Your pitch is in. We will reply by email with what happens next.',
     fields: [
@@ -46,7 +46,7 @@ export const FORMS: Record<Topic, FormDef> = {
   },
   help: {
     title: 'I can help',
-    intro: 'Tell us a little about yourself and we will find a good place for you.',
+    intro: 'Tell us a little about yourself and we will find a good place for you. You need to be 18 or older to join.',
     submit: 'Raise my hand',
     done: 'Thank you for raising your hand. We will email you about where you could fit.',
     fields: [

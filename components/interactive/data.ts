@@ -146,13 +146,16 @@ export const ROLE_TABS: { id: string; label: string; intro: string; roles: Role[
 
 export const PITCH_NIGHT: { at: string | null; where: string } = { at: null, where: 'Online, in the Discord' }
 
+// The same eight criteria curators score in the portal (lib/words.ts there) and the handbook uses. Change all three together.
 export const SCORECARD = [
-  { name: 'Fun', question: 'Is there something enjoyable to do in the first minute?', tip: 'Describe what the player does over and over, and why it feels good.' },
   { name: 'Scope', question: 'Can a pod of 4 to 6 people finish this in about 12 weeks?', tip: 'Name the smallest version you would be proud to release.' },
-  { name: 'Clarity', question: 'Can someone repeat the idea back after hearing it once?', tip: 'Try one sentence: you are a ___ who must ___ before ___.' },
-  { name: 'Hook', question: 'What makes a player stop and look at this one?', tip: 'Point to the one thing people will tell a friend about.' },
-  { name: 'Audience', question: 'Who is this for, and where do they already play?', tip: 'Name a game they love and say what yours does differently.' },
-  { name: 'Team fit', question: 'Will people learn something and enjoy building it?', tip: 'Say which roles you need and what each one gets to make.' },
+  { name: 'Core idea', question: 'Is the main thing you do clear and worth doing again?', tip: 'Try one sentence: you are a ___ who must ___ before ___.' },
+  { name: 'Prototype potential', question: 'Could a rough version prove it is fun?', tip: 'Say what we could play and test within the first 3 weeks.' },
+  { name: 'Team readiness', question: 'Are you ready to lead, and are the roles clear?', tip: 'Say which roles you need, what you bring, and how much time you have each week.' },
+  { name: 'Audience clarity', question: 'Do we know who this is for?', tip: 'Name a game they love and say what yours does differently.' },
+  { name: 'Fit for the issue', question: 'Does it sit well with the other games in the issue?', tip: 'Variety helps. Point to the one thing that makes yours stand out.' },
+  { name: 'IP and asset cleanliness', question: 'Is everything original, licensed or clearly planned?', tip: 'List any art, music, fonts or code you did not make, and its license.' },
+  { name: 'Content standards', question: 'Is it something we are happy to publish?', tip: 'Nothing hateful or exploitative. If a theme is sensitive, say how you will handle it.' },
 ]
 
 /* ─── Events ───────────────────────────────────────────────────────── */
@@ -216,6 +219,7 @@ export const CONTRIBUTORS: Contributor[] = [
 
 export const FAQ = [
   { q: 'Do I need experience?', a: 'No. This is built for new developers and creators. You need curiosity, a bit of steady time, and the willingness to finish something with other people.' },
+  { q: 'How old do I need to be?', a: 'You need to be 18 or older to pitch a game or join a pod or guild, because contributors sign an agreement before they start.' },
   { q: 'I am not a programmer. Is there a place for me?', a: 'Yes. Pods need artists, designers and leads, and guilds need people for QA, audio, marketing, funding and ops.' },
   { q: 'What is an issue?', a: 'An issue is a season of games released together on the same day, like a magazine. Each pod makes its own game, and they are all published side by side.' },
   { q: 'What is a gameathon?', a: 'It is much like a hackathon, but for games. You form a team, get a theme and make something playable. Dates will be posted in the events section.' },
