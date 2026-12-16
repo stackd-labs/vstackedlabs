@@ -76,8 +76,8 @@ export const FLOW: FlowStep[] = [
   },
   {
     name: 'Release',
-    summary: 'Every game in the season is published on the same day as one issue, so no pod launches alone.',
-    happens: ['Publish all the games together', 'Celebrate with the community', 'Look back, share lessons, pitch again'],
+    summary: 'The games that are ready come out together as one issue, so no pod launches alone. The others wait for a later issue.',
+    happens: ['Publish the games that are ready', 'Celebrate with the community', 'Look back, share lessons, pitch again'],
     result: 'A published game with your name on it',
   },
 ]
@@ -221,7 +221,7 @@ export const FAQ = [
   { q: 'Do I need experience?', a: 'No. This is built for new developers and creators. You need curiosity, a bit of steady time, and the willingness to finish something with other people.' },
   { q: 'How old do I need to be?', a: 'You need to be 18 or older to pitch a game or join a pod or guild, because contributors sign an agreement before they start.' },
   { q: 'I am not a programmer. Is there a place for me?', a: 'Yes. Pods need artists, designers and leads, and guilds need people for QA, audio, marketing, funding and ops.' },
-  { q: 'What is an issue?', a: 'An issue is a season of games released together on the same day, like a magazine. Each pod makes its own game, and they are all published side by side.' },
+  { q: 'What is an issue?', a: 'An issue is a season of games released together, like a magazine. Each pod makes its own game. The games that are ready come out side by side, and the others wait for a later issue.' },
   { q: 'What is a gameathon?', a: 'It is much like a hackathon, but for games. You form a team, get a theme and make something playable. Dates will be posted in the events section.' },
   { q: 'What happens at a gate?', a: 'A gate is an honest checkpoint. The game passes, gets a smaller scope, pauses or stops. Stopping early is not failing: it frees people to join something that is working.' },
   { q: 'How do pods work together?', a: 'Online, on your own schedule. Each pod has a private Discord channel and posts a short weekly check-in with what is done, what is next and what is blocked.' },

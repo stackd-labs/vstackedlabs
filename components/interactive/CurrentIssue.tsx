@@ -103,7 +103,7 @@ export default function CurrentIssue() {
       num="02"
       label="Current issue"
       title={`${ISSUE.name}.`}
-      intro="A season of games, published together on one day. Wishlist the ones you want to follow."
+      intro="A season of games, published together when they are ready. Wishlist the ones you want to follow."
       aside={<Countdown />}
     >
       <ul className="grid md:grid-cols-3 gap-5">
