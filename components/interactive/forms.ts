@@ -1,7 +1,7 @@
 // Every form on /interactive. Shared by the browser form (InteractiveForm.tsx) and the server
 // action (app/actions/interactive.ts) so the fields and the length caps never drift.
 
-export type Topic = 'pitch' | 'help' | 'wishlist' | 'event' | 'sponsor' | 'updates'
+export type Topic = 'unfinished' | 'pitch' | 'help' | 'wishlist' | 'event' | 'sponsor' | 'updates'
 
 export interface Field {
   key: string
@@ -29,18 +29,34 @@ const NAME: Field = { key: 'name', label: 'Name', type: 'text', max: 100, placeh
 const EMAIL: Field = { key: 'email', label: 'Email', type: 'email', max: 254, placeholder: 'you@example.com' }
 
 export const FORMS: Record<Topic, FormDef> = {
-  pitch: {
-    title: 'Pitch a game',
-    intro: 'Short is good. You can explain the rest on pitch night. You need to be 18 or older to pitch.',
-    submit: 'Send my pitch',
-    done: 'Your pitch is in. We will reply by email with what happens next.',
+  unfinished: {
+    title: 'Send us your game',
+    intro: 'Rough is fine. Your game stays yours, and sending it does not commit you to anything. You need to be 18 or older.',
+    submit: 'Send my game',
+    done: 'Your game is in. We will take a look and reply by email.',
     fields: [
       NAME,
       EMAIL,
       { key: 'gameTitle', label: 'Game title', type: 'text', max: 120, placeholder: 'A working title is fine' },
+      { key: 'platform', label: 'What is it made in?', type: 'text', max: 120, optional: true, placeholder: 'Unity, Godot, Roblox, browser...' },
+      { key: 'link', label: 'Link to a build or a video', type: 'url', max: 500, optional: true, placeholder: 'https://' },
+      { key: 'works', label: 'What works today, and what is left?', type: 'long', max: 2000, placeholder: 'What can someone play right now? What would make it feel finished?' },
+      { key: 'stuck', label: 'Where did you get stuck?', type: 'long', max: 1500, optional: true, placeholder: 'Art, a bug, time, motivation, not sure what to cut...' },
+      { key: 'others', label: 'Did anyone else work on it?', type: 'text', max: 300, optional: true, placeholder: 'Just me, or me and two friends' },
+    ],
+  },
+  pitch: {
+    title: 'Send your idea',
+    intro: 'Short is good, and you do not need to know how to make it. You need to be 18 or older.',
+    submit: 'Send my idea',
+    done: 'Your idea is in. Thank you. We read every one and will reply by email.',
+    fields: [
+      NAME,
+      EMAIL,
+      { key: 'gameTitle', label: 'What would you call it?', type: 'text', max: 120, placeholder: 'A working title is fine' },
       { key: 'platform', label: 'Where would people play it?', type: 'text', max: 120, optional: true, placeholder: 'Roblox, browser, PC, not sure...' },
       { key: 'pitch', label: 'The idea', type: 'long', max: 2000, placeholder: 'Who is the player, what do they do, and why is it fun?' },
-      { key: 'roles', label: 'Roles you need', type: 'text', max: 300, optional: true, placeholder: 'Engineer, artist, audio...' },
+      { key: 'roles', label: 'Would you want to help make it?', type: 'text', max: 300, optional: true, placeholder: 'Yes, I can draw. Or no, I just want to play it.' },
       { key: 'link', label: 'Link to art, a doc or a prototype', type: 'url', max: 500, optional: true, placeholder: 'https://' },
     ],
   },

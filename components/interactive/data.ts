@@ -8,7 +8,7 @@
 //    null the page says it has not been announced yet.
 
 export const PROJECT_NAME = 'Stackd Interactive'
-export const PITCH_LINE = 'We team up in small pods, make games together, and publish them together.'
+export const PITCH_LINE = 'Bring us your unfinished game. We help you get it finished and out into the world.'
 
 export const AI_POLICY =
   'AI may be used as a tool here, always with human creative direction. When a game uses it, we say so.'
@@ -16,14 +16,24 @@ export const AI_POLICY =
 /** The page sections, in order. `id` is the #anchor. */
 export const SECTIONS = [
   { id: 'top', label: 'Start' },
+  { id: 'unfinished', label: 'Your unfinished game' },
   { id: 'how-it-works', label: 'How it works' },
-  { id: 'current-issue', label: 'Current issue' },
-  { id: 'pods-and-guilds', label: 'Pods and guilds' },
-  { id: 'pitch-night', label: 'Pitch night' },
+  { id: 'ideas', label: 'Ideas' },
+  { id: 'current-issue', label: 'Coming first' },
   { id: 'events', label: 'Events' },
+  { id: 'pods-and-guilds', label: 'Pods and guilds' },
   { id: 'join', label: 'Community' },
   { id: 'faq', label: 'FAQ' },
 ] as const
+
+/* ─── Your unfinished game ─────────────────────────────────────────── */
+
+export const GOOD_FIT = [
+  { name: 'Someone can play it', body: 'Rough is fine. One level or one working loop is enough.' },
+  { name: 'It is yours', body: 'You made it, or everyone who did agrees to send it in.' },
+  { name: 'The end is in sight', body: 'You can describe a small version that would feel finished.' },
+  { name: 'You want to lead it', body: 'You stay in charge of your game. We help you get it done.' },
+]
 
 /* ─── How it works ─────────────────────────────────────────────────── */
 
@@ -37,56 +47,56 @@ export interface FlowStep {
 
 export const FLOW: FlowStep[] = [
   {
-    name: 'Pitch',
-    summary: 'Anyone can bring an idea. You do not need a finished design, just a game you can explain clearly.',
-    happens: ['Send a one-page pitch and the roles you need', 'Get feedback from the community', 'Present it at pitch night'],
-    result: 'A clear pitch people can react to',
+    name: 'Send it in',
+    summary: 'Tell us about the game you started. It can be messy, missing art or stuck on one hard problem.',
+    happens: ['Share a build or a video, if you have one', 'Say what works and what is left', 'Tell us where you got stuck'],
+    result: 'Your game is in front of people who want to see it finished',
   },
   {
-    name: 'Greenlight',
-    summary: 'Curators score every pitch against the same public scorecard, so everyone knows what is being looked for.',
-    happens: ['Pitches are scored on the scorecard', 'The games for the issue are chosen', 'Every pitch gets written feedback and can come back'],
-    result: 'The lineup for the next issue',
-  },
-  {
-    name: 'Pod formation',
-    summary: 'Each chosen game gets its own pod of 4 to 6 people covering lead, engineering, art and design.',
-    happens: ['Contributors raise a hand for a game', 'Pods are matched by role and interest', 'Each pod gets its own private Discord channel'],
-    result: 'A team with clear roles',
-  },
-  {
-    name: 'Prototype',
+    name: 'First look',
     gate: 'Gate 1',
-    summary: 'Build the smallest version that proves the idea is fun. Rough art is fine. Boring is not.',
-    happens: ['Build the core loop first', 'Put it in front of other pods', 'Cut what is not working'],
-    result: 'Gate 1: is it fun enough to keep building? The game passes, gets a smaller scope, pauses or stops.',
+    summary: 'We play it, look at what is left and talk with you about what you want it to be.',
+    happens: ['Find what is already fun', 'Check that the game and its art are yours to use', 'Reply by email, whatever the answer is'],
+    result: 'Gate 1: is it fun, and can we realistically finish it together?',
   },
   {
-    name: 'Production',
+    name: 'Make a plan',
+    summary: 'We agree on the smallest version you would be proud to release, and what can wait.',
+    happens: ['Write down what version one will not have', 'List the help you need', 'Put the agreement in writing before anyone starts'],
+    result: 'A short list between you and the finish line',
+  },
+  {
+    name: 'Build your pod',
+    summary: 'You lead. A small team joins to fill the gaps, such as art, sound, code or design.',
+    happens: ['Find people for the roles you are missing', 'Open a private Discord channel', 'Agree on who is doing what'],
+    result: 'A team that wants your game to exist',
+  },
+  {
+    name: 'Finish it',
     gate: 'Gate 2',
-    summary: 'The pod turns the prototype into a full game, with guilds stepping in where help is needed.',
-    happens: ['Build levels, art, sound and systems', 'Post a short weekly check-in: done, next, blocked', 'Call on guilds for QA, audio and more'],
-    result: 'Gate 2: is it complete enough to test, polish and release? Same four answers: pass, rescope, pause or stop.',
+    summary: 'The pod works through the list. New ideas go on the next list, not this one.',
+    happens: ['Finish the parts that matter most', 'Post a short weekly check-in: done, next, blocked', 'Call on guilds for QA, audio and more'],
+    result: 'Gate 2: is it complete enough to test, polish and release?',
   },
   {
     name: 'Polish and playtest',
     gate: 'Release check',
     summary: 'No new features. Players try it, the pod fixes what they find, and the rough edges come off.',
     happens: ['Run community playtests', 'Fix bugs and confusing moments', 'Get the store page and trailer ready'],
-    result: 'Release check: is it stable and ready for players? If not, it waits for a later issue.',
+    result: 'Release check: is it stable and ready for players? If not, it gets more time.',
   },
   {
     name: 'Release',
-    summary: 'The games that are ready come out together as one issue, so no pod launches alone. The others wait for a later issue.',
-    happens: ['Publish the games that are ready', 'Celebrate with the community', 'Look back, share lessons, pitch again'],
-    result: 'A published game with your name on it',
+    summary: 'Your game goes out with the community behind it, so you do not launch alone.',
+    happens: ['Publish the game', 'Celebrate with everyone who helped', 'Share what you learned with the next person'],
+    result: 'A finished game with your name on it',
   },
 ]
 
 /* ─── Current issue ────────────────────────────────────────────────── */
 
 export const ISSUE: { name: string; releaseAt: string | null } = {
-  name: 'The first issue',
+  name: 'Issue Zero',
   releaseAt: null,
 }
 
@@ -98,15 +108,17 @@ export interface IssueGame {
   status: string
   /** The game's store page. When set, Wishlist goes there instead of our email list. */
   storeUrl?: string
+  /** An open spot: the button signs people up for the gameathon instead of wishlisting. */
+  join?: boolean
   /** Path under /public, e.g. '/interactive/my-game.jpg'. Null shows the drawn placeholder. */
   art: string | null
   artAlt?: string
 }
 
 export const GAMES: IssueGame[] = [
-  { id: 'slot-1', title: null, description: 'This spot is waiting for a greenlit pitch. Its title, art and story will appear here.', status: 'Open for pitches', art: null },
-  { id: 'slot-2', title: null, description: 'This spot is waiting for a greenlit pitch. Its title, art and story will appear here.', status: 'Open for pitches', art: null },
-  { id: 'slot-3', title: null, description: 'This spot is waiting for a greenlit pitch. Its title, art and story will appear here.', status: 'Open for pitches', art: null },
+  { id: 'our-first', title: 'Our first game', description: 'Before we ask you to finish yours, we are finishing one of ours. We will share the process, including the parts that go wrong.', status: 'Made by our team', art: null },
+  { id: 'slot-1', title: 'Your tiny game', description: 'Make something small at a gameathon. With your permission, it could be part of Issue Zero, and it stays yours.', status: 'Open spot', art: null, join: true },
+  { id: 'slot-2', title: 'Your friend’s tiny game', description: 'Bring someone. Teams are welcome, and first games are too.', status: 'Open spot', art: null, join: true },
 ]
 
 /* ─── Pods and guilds ──────────────────────────────────────────────── */
@@ -121,7 +133,7 @@ export const ROLE_TABS: { id: string; label: string; intro: string; roles: Role[
   {
     id: 'pods',
     label: 'Pod roles',
-    intro: 'A pod is 4 to 6 people building one game together, from prototype to release.',
+    intro: 'A pod is a small team that gets one game finished. The person who brought the game usually leads it.',
     roles: [
       { name: 'Lead', body: 'Keeps the game pointed in one direction and the pod moving.', goodFit: 'You like planning, deciding and unblocking people.' },
       { name: 'Engineer', body: 'Builds the systems, controls and tools that make it playable.', goodFit: 'You write code, or you are learning to.' },
@@ -143,7 +155,7 @@ export const ROLE_TABS: { id: string; label: string; intro: string; roles: Role[
   },
 ]
 
-/* ─── Pitch night ──────────────────────────────────────────────────── */
+/* ─── Ideas and pitch night ──────────────────────────────────────────────────── */
 
 export const PITCH_NIGHT: { at: string | null; where: string } = { at: null, where: 'Online, in the Discord' }
 
@@ -162,10 +174,10 @@ export const SCORECARD = [
 /* ─── Events ───────────────────────────────────────────────────────── */
 
 export const EVENTS: { id: string; name: string; type: string; at: string | null; where: string; body: string }[] = [
+  { id: 'gameathon', name: 'Community gameathon', type: 'Gameathon', at: null, where: 'Online', body: 'Our version of a game jam. Get a theme, make something tiny and share it. Beginners are welcome.' },
+  { id: 'playtest', name: 'Open playtest', type: 'Playtest', at: null, where: 'Online', body: 'Play early builds and tell the people making them what you think.' },
+  { id: 'demo-night', name: 'Demo night', type: 'Community', at: null, where: 'Online, in the Discord', body: 'Show what you have so far, finished or not, and get reactions from players.' },
   { id: 'pitch-night', name: 'Pitch night', type: 'Community', at: PITCH_NIGHT.at, where: PITCH_NIGHT.where, body: 'Hear new game ideas, ask questions and cheer people on.' },
-  { id: 'demo-night', name: 'Demo night', type: 'Community', at: null, where: 'Online, in the Discord', body: 'Pods show what they have so far and get reactions from players.' },
-  { id: 'gameathon', name: 'Community gameathon', type: 'Gameathon', at: null, where: 'Location to be announced', body: 'Much like a hackathon, but for games. Form a team, get a theme and make something playable.' },
-  { id: 'playtest', name: 'Open playtest', type: 'Playtest', at: null, where: 'Online', body: 'Play early builds from the pods and tell them what you think.' },
 ]
 
 /* Devlog and Contributors are OFF the page (Chanel, 2026-12-15). Components and data kept for later. */
@@ -219,16 +231,18 @@ export const CONTRIBUTORS: Contributor[] = [
 /* ─── FAQ ──────────────────────────────────────────────────────────── */
 
 export const FAQ = [
-  { q: 'Do I need experience?', a: 'No. This is built for new developers and creators. You need curiosity, a bit of steady time, and the willingness to finish something with other people.' },
-  { q: 'How old do I need to be?', a: 'You need to be 18 or older to pitch a game or join a pod or guild, because contributors sign an agreement before they start.' },
+  { q: 'How unfinished is too unfinished?', a: 'If someone can play part of it, send it in. It can be ugly, buggy or one level long. If it is still an idea, use the ideas form instead.' },
+  { q: 'Do I keep my game?', a: 'Yes. Sending it to us does not give us any ownership of it. If we work on it together, everything is agreed in writing first.' },
+  { q: 'Will you take every game?', a: 'No. We are starting small, with one game at a time, so each one gets real attention. We read everything and reply by email.' },
+  { q: 'What happens to my idea if I send one?', a: 'It might become a gameathon theme or a quick prototype, or you could bring it to a pitch night. We cannot promise to build it, so please do not send anything you need to keep secret. Other people may have similar ideas.' },
+  { q: 'Do I need experience?', a: 'No. You need curiosity, a bit of steady time, and the willingness to finish something with other people.' },
+  { q: 'How old do I need to be?', a: 'You need to be 18 or older to send in a game or idea, join a gameathon, or join a pod or guild.' },
   { q: 'I am not a programmer. Is there a place for me?', a: 'Yes. Pods need artists, designers and leads, and guilds need people for QA, audio, marketing, funding and ops.' },
-  { q: 'What is an issue?', a: 'An issue is a season of games released together, like a magazine. Each pod makes its own game. The games that are ready come out side by side, and the others wait for a later issue.' },
-  { q: 'What is a gameathon?', a: 'It is much like a hackathon, but for games. You form a team, get a theme and make something playable. Dates will be posted in the events section.' },
+  { q: 'What is a gameathon?', a: 'It is our version of a game jam. You get a theme and make something playable in a short time, alone or with a team. Dates will be posted in the events section.' },
+  { q: 'What is Issue Zero?', a: 'A free collection of small games made by the community at our gameathons. Everyone keeps their own game, and nothing is included without permission.' },
   { q: 'What happens at a gate?', a: 'A gate is an honest checkpoint. The game passes, gets a smaller scope, pauses or stops. Stopping early is not failing: it frees people to join something that is working.' },
-  { q: 'How do pods work together?', a: 'Online, on your own schedule. Each pod has a private Discord channel and posts a short weekly check-in with what is done, what is next and what is blocked.' },
-  { q: 'How long does it take?', a: 'About 12 weeks from pitch to release, with two checkpoints along the way: Gate 1 after the prototype and Gate 2 after production. A final release check comes after testing and polish.' },
-  { q: 'Can I join without pitching a game?', a: 'Yes. Most people join a pod or a guild to help build someone else’s idea. Use any "I can help" button to raise your hand.' },
-  { q: 'What happens if my pitch is not chosen?', a: 'You get written feedback based on the scorecard, and you can improve it and pitch again. You can also join another pod in the meantime.' },
+  { q: 'How long does it take to finish a game?', a: 'It depends on what is left. We look for games that could be finished in about three months.' },
+  { q: 'Can I join without bringing a game?', a: 'Yes. Use any "I can help" button to tell us what you like to make, or come to a gameathon.' },
   { q: 'Do you use AI?', a: AI_POLICY },
-  { q: 'I just want to play. What should I do?', a: 'Wishlist a game in the current issue or join the email list. We will tell you when there is something to play.' },
+  { q: 'I just want to play. What should I do?', a: 'Suggest an idea, come to a playtest, or join the email list. We will tell you when there is something to play.' },
 ]

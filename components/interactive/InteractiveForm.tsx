@@ -60,7 +60,7 @@ export default function InteractiveForm({ topic, context = '' }: { topic: Topic;
             onChange: (e: { target: { value: string } }) => setValues((v) => ({ ...v, [f.key]: e.target.value })),
             className: input,
           }
-          const wide = f.type === 'long' || f.type === 'url' || def.fields.length === 1 || f.key === 'company' || f.key === 'roles'
+          const wide = f.type === 'long' || f.type === 'url' || def.fields.length === 1 || f.key === 'company' || f.key === 'roles' || f.key === 'others'
           return (
             <div key={f.key} className={wide ? 'sm:col-span-2' : ''}>
               <label htmlFor={shared.id} className="block font-mono-t text-[11px] uppercase tracking-[0.14em] text-[var(--t-muted)] mb-2">

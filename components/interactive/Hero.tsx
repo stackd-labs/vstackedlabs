@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { AI_POLICY, FLOW, PITCH_LINE } from './data'
-import { btnGhost, btnPrimary, openSignup } from './ui'
+import { btnGhost, btnPrimary } from './ui'
 
 export default function Hero() {
   return (
@@ -27,15 +27,15 @@ export default function Hero() {
           </h1>
           <p className="text-[var(--t-text)] text-xl md:text-2xl leading-snug max-w-xl mb-9">{PITCH_LINE}</p>
           <div className="flex flex-wrap gap-3">
-            <a href="#join" className={btnPrimary}>
+            <a href="#unfinished" className={btnPrimary}>
+              Submit your unfinished game
+            </a>
+            <a href="#ideas" className={btnGhost}>
+              Submit an idea
+            </a>
+            <a href="#join" className={btnGhost}>
               Join the community
             </a>
-            <a href="#pitch-night" className={btnGhost}>
-              Pitch a game
-            </a>
-            <button type="button" onClick={() => openSignup('updates')} className={btnGhost}>
-              Get updates
-            </button>
           </div>
           <p className="mt-8 max-w-xl text-[14px] leading-relaxed text-[var(--t-muted)]">{AI_POLICY}</p>
         </div>
@@ -54,7 +54,7 @@ export default function Hero() {
           </div>
           <div className="min-w-0 flex-1 max-w-[300px] rounded-xl border border-[var(--t-line-hi)] bg-[#0A0C10] overflow-hidden">
             <p className="font-mono-t text-[11px] tracking-[0.12em] text-[var(--t-dim)] px-4 py-2.5 border-b border-[var(--t-line)] bg-[var(--t-surface)]">
-              issue --steps
+              finish --my-game
             </p>
             <ol className="font-mono-t text-[12.5px] leading-[2] px-4 py-3 text-[var(--t-text)]">
               {FLOW.map((s, i) => (

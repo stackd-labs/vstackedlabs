@@ -8,7 +8,7 @@ import { btnPrimary, Card } from './ui'
 export default function JoinCommunity() {
   return (
     <Card
-      num="06"
+      num="07"
       label="Community"
       title={
         <>
@@ -21,7 +21,7 @@ export default function JoinCommunity() {
         <div className="rounded-2xl border border-[var(--t-neon)] bg-[var(--t-surface)] p-7 sm:p-9 flex flex-col items-start">
           <h3 className="text-[34px] leading-none text-[var(--t-text)] mb-4">Join the Discord</h3>
           <p className="text-[17px] leading-relaxed text-[var(--t-muted)] mb-8">
-            It is where pods form, ideas get feedback and playtests happen. Say hello, ask a question, or look around first.
+            It is where ideas get feedback, playtests happen and pods will form. Say hello, ask a question, or look around first.
           </p>
           <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} mt-auto`}>
             Open the invite<span className="sr-only"> (opens in a new tab)</span>

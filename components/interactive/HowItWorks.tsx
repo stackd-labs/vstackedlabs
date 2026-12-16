@@ -15,18 +15,18 @@ export default function HowItWorks() {
   const step = FLOW[at]
   return (
     <Card
-      num="01"
+      num="02"
       label="How it works"
       title={
         <>
-          From pitch to release in <span className="neon-text">about 12 weeks.</span>
+          From half-built to <span className="neon-text">released.</span>
         </>
       }
       intro="Pick a step to see what happens in it."
     >
       <div
         role="tablist"
-        aria-label="The 12-week flow"
+        aria-label="How a game gets finished"
         onKeyDown={(e) => tabKeys(e, FLOW.length, at, setAt)}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2 mb-5"
       >

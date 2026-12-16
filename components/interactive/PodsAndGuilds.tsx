@@ -9,13 +9,14 @@ export default function PodsAndGuilds() {
   const tab = ROLE_TABS[at]
   return (
     <Card
-      num="03"
+      num="06"
       label="Pods and guilds"
       title={
         <>
           Find your <span className="neon-text">people.</span>
         </>
       }
+      intro="You do not need a game to join. Tell us what you like to make, and we will reach out when a pod needs you."
     >
       <div
         role="tablist"

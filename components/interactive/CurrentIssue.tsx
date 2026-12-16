@@ -23,7 +23,7 @@ function Countdown() {
     ['min', left === null ? null : Math.floor(left / 60) % 60],
     ['sec', left === null ? null : left % 60],
   ]
-  let caption = 'Release day to be announced'
+  let caption = `${ISSUE.name}: date to be announced`
   if (ISSUE.releaseAt) caption = left === 0 ? 'Out now' : `Releases ${formatDate(ISSUE.releaseAt)}`
 
   return (
@@ -83,12 +83,16 @@ function GameCard({ game, index }: { game: IssueGame; index: number }) {
         <p className="font-mono-t text-[11.5px] text-[var(--t-cyan)] mb-2">{game.status}</p>
         <h3 className="text-[26px] leading-none text-[var(--t-text)] mb-3">{name}</h3>
         <p className="text-[15px] leading-relaxed text-[var(--t-muted)] mb-5">{game.description}</p>
-        {game.storeUrl ? (
+        {game.join ? (
+          <button type="button" onClick={() => openSignup('event', 'Community gameathon')} className={`${btnSmall} mt-auto`}>
+            Join a gameathon
+          </button>
+        ) : game.storeUrl ? (
           <a href={game.storeUrl} target="_blank" rel="noopener noreferrer" className={`${btnSmall} mt-auto`}>
             Wishlist<span className="sr-only"> {name} (opens in a new tab)</span>
           </a>
         ) : (
-          <button type="button" onClick={() => openSignup('wishlist', `${ISSUE.name}: ${name}`)} className={`${btnSmall} mt-auto`}>
+          <button type="button" onClick={() => openSignup('wishlist', name)} className={`${btnSmall} mt-auto`}>
             Wishlist<span className="sr-only"> {name}</span>
           </button>
         )}
@@ -100,10 +104,10 @@ function GameCard({ game, index }: { game: IssueGame; index: number }) {
 export default function CurrentIssue() {
   return (
     <Card
-      num="02"
-      label="Current issue"
-      title={`${ISSUE.name}.`}
-      intro="A season of games, published together when they are ready. Wishlist the ones you want to follow."
+      num="04"
+      label="Coming first"
+      title={`Our first game, then ${ISSUE.name}.`}
+      intro="We finish one of our own games in the open. Then the best small games from our gameathons come out together in a free collection."
       aside={<Countdown />}
     >
       <ul className="grid md:grid-cols-3 gap-5">
