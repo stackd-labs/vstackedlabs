@@ -60,7 +60,7 @@ export async function submitIntake(raw: Record<string, unknown>): Promise<Intake
     }
     if (s.type === 'choice' && !s.choices?.some((c) => c.value === v)) return { ok: false, error: `Pick an option for: ${s.prompt}` }
     if (s.type === 'url' && !URL_RE.test(v)) return { ok: false, error: `${s.prompt} should be a full link starting with https://` }
-    answers[s.key] = v
+    answers[s.key] = s.type === 'email' ? v.toLowerCase() : v
   }
 
   const ref = makeRef()

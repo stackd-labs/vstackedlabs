@@ -14,6 +14,10 @@ const SITE = 'https://www.stackdstudiosai.com'
 const YOUTUBE = 'https://www.youtube.com/@StackdInteractive'
 /** More saved forms than this in an hour looks like an attack: stop emailing, keep saving. */
 const HOURLY_CAP = 40
+/** One plain address only, so nothing typed in the form can add or disguise a recipient. */
+const PLAIN_EMAIL = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/
+/** Letters, apostrophes and hyphens: a web address cannot pass as a name in an email we send. */
+const PLAIN_NAME = /^[\p{L}\p{M}'’-]{1,40}$/u
 
 export interface Receipt {
   subject: string
@@ -75,8 +79,8 @@ const button = (label: string, href: string) =>
 
 /** The only thing they typed that comes back in this email is their first name. */
 export function buildReceipt(r: Receipt, eyebrow: string, name?: string, ref?: string): Message {
-  const first = oneLine(name ?? '', 200).split(' ')[0].slice(0, 40)
-  const hi = first ? `Hi ${first},` : 'Hi there,'
+  const first = oneLine(name ?? '', 200).split(' ')[0]
+  const hi = PLAIN_NAME.test(first) ? `Hi ${first},` : 'Hi there,'
   const why = r.list
     ? 'You are getting this because you signed up at stackdstudiosai.com. Reply "unsubscribe" any time and we will take you off the list.'
     : 'You are getting this because this address was used on a form at stackdstudiosai.com. If that was not you, you can ignore this email.'
@@ -120,8 +124,22 @@ async function send(to: string, m: Message, replyTo: string) {
   if (error) throw new Error(`Resend: ${error.message}`)
 }
 
+// Backstop for every form, including the guide and toolkit. Counted per server instance.
+let alertTimes: number[] = []
+function alertAllowed() {
+  const now = Date.now()
+  alertTimes = alertTimes.filter((t) => now - t < 60 * 60_000)
+  if (alertTimes.length >= HOURLY_CAP) return false
+  alertTimes.push(now)
+  return true
+}
+
 /** Never throws: the form is already saved, so a failed email must not look like a failed form. */
 export async function sendOwnerAlert(label: string, rows: Row[], replyTo: string, who: string) {
+  if (!alertAllowed()) {
+    console.error(`[form-emails] over ${HOURLY_CAP} alerts in an hour; skipped one (${label})`)
+    return
+  }
   try {
     await send(OWNER, buildOwnerAlert(label, rows, who), replyTo)
   } catch (e) {
@@ -154,7 +172,8 @@ async function notify(s: Saved, eyebrow: string, entry: { label: string; receipt
   await sendOwnerAlert(entry.label, [...rows, ['Reference', s.ref]], email, name || email)
 
   // Up to 3 receipts per address in 10 minutes, and none if we could not check.
-  if (recent.error || (recent.count ?? 0) > 3) return
+  if (hour.error || recent.error || hour.count == null || recent.count == null || recent.count > 3) return
+  if (!PLAIN_EMAIL.test(email)) return
   try {
     await send(email, buildReceipt(entry.receipt, eyebrow, name, showRef ? s.ref : undefined), OWNER)
   } catch (e) {

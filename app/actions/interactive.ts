@@ -37,7 +37,7 @@ export async function submitInteractive(raw: Record<string, unknown>): Promise<I
     }
     if (f.type === 'email' && !EMAIL_RE.test(value)) return { ok: false, error: 'Please enter a valid email address.' }
     if (f.type === 'url' && !URL_RE.test(value)) return { ok: false, error: `${f.label} should start with https://` }
-    answers[f.key] = value
+    answers[f.key] = f.type === 'email' ? value.toLowerCase() : value
   }
   if (form.consent && raw.consent !== true) return { ok: false, error: 'Please tick the box to agree before you continue.' }
 
