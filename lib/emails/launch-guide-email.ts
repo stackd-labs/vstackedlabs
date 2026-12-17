@@ -2,8 +2,7 @@ import { Resend } from 'resend'
 import { DISCORD_URL } from '@/components/tech/data'
 
 const FROM = 'Stackd Studios AI <chanel@stackdstudiosai.com>'
-// Dark version of the signature logo (white S top and letters, yellow chevrons) so it sits on the
-// dark email instead of a white box. Always the live site's copy: email clients need a public URL.
+// The black square logo: it reads as a tile on the yellow background. Always the live site's copy: email clients need a public URL.
 const SIGNATURE_LOGO = 'https://www.stackdstudiosai.com/logo.png'
 
 function siteUrl() {
@@ -38,8 +37,8 @@ export async function sendLaunchGuideEmail({ email, name, token }: { email: stri
     'Want us to look at your app? Request a Rescue review: https://dash.stackdstudiosai.com/forms/rescue',
     '',
     'Chanel Hicks-Gray',
-    'AI Educator | Founder, Stackd Studios AI',
-    'Training · Consulting · Implementation',
+    'Developer | Founder, Stackd Studios AI',
+    'Build it. Fix it. Ship it.',
     'STACKD STUDIOS AI',
     '',
     `You are getting this because you asked for the guide at ${site}. We may send occasional updates and offers, never spam. Reply "unsubscribe" any time and we will take you off the list.`,
@@ -47,11 +46,11 @@ export async function sendLaunchGuideEmail({ email, name, token }: { email: stri
 
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Your Before You Launch guide</title></head>
-<body style="margin:0;padding:0;background:#07080A;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#ECEAE4;">
+<body style="margin:0;padding:0;background:#FFD84D;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#ECEAE4;">
 <span style="display:none!important;opacity:0;max-height:0;overflow:hidden;">Your free security and readiness checklist is ready to download.</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07080A;padding:40px 16px;"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFD84D;padding:40px 16px;"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
-<tr><td style="padding:0 0 22px;font-family:'Courier New',monospace;font-size:15px;font-weight:700;letter-spacing:0.2em;color:#ECEAE4;">STACK<span style="color:#FFD84D;">D</span> <span style="color:#9A988F;">STUDIOS</span> <span style="color:#FFD84D;">AI</span></td></tr>
+<tr><td style="padding:0 0 22px;font-family:'Courier New',monospace;font-size:15px;font-weight:700;letter-spacing:0.2em;color:#07080A;">STACK<span style="color:#07080A;">D</span> <span style="color:#3D340F;">STUDIOS</span> <span style="color:#07080A;">AI</span></td></tr>
 <tr><td style="background:#0E1014;border:1px solid #23262D;border-radius:12px;padding:32px;">
 <p style="margin:0 0 10px;font-family:'Courier New',monospace;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:#FFD84D;">Free guide</p>
 <h1 style="margin:0 0 18px;font-size:30px;line-height:1.1;font-weight:800;color:#ECEAE4;">Before you launch.</h1>
@@ -67,11 +66,11 @@ export async function sendLaunchGuideEmail({ email, name, token }: { email: stri
 </div>
 <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#9A988F;">Want us to look at your app? <a href="https://dash.stackdstudiosai.com/forms/rescue" style="color:#ECEAE4;">Request a Rescue review</a>.</p>
 </td></tr>
-<tr><td style="padding:26px 4px 0;font-size:14px;line-height:1.5;color:#C9C7BF;">
-<strong style="color:#ECEAE4;">Chanel Hicks-Gray</strong><br />AI Educator | Founder, Stackd Studios AI<br />Training · Consulting · Implementation<br />STACKD STUDIOS AI<br />
-<img src="${SIGNATURE_LOGO}" width="96" height="96" alt="Stackd Studios AI" style="margin-top:10px;display:block;border:0;" />
+<tr><td style="padding:26px 4px 0;font-size:14px;line-height:1.5;color:#3D340F;">
+<strong style="color:#07080A;">Chanel Hicks-Gray</strong><br />Developer | Founder, Stackd Studios AI<br />Build it. Fix it. Ship it.<br />STACKD STUDIOS AI<br />
+<img src="${SIGNATURE_LOGO}" width="96" height="96" alt="Stackd Studios AI" style="margin-top:12px;display:block;border:0;border-radius:12px;" />
 </td></tr>
-<tr><td style="padding:24px 4px 0;font-size:12px;line-height:1.6;color:#6F6D66;">You are getting this because you asked for the guide at <a href="${site}" style="color:#9A988F;">stackdstudiosai.com</a>. We may send occasional updates and offers, never spam. Reply "unsubscribe" any time and we will take you off the list.</td></tr>
+<tr><td style="padding:24px 4px 0;font-size:12px;line-height:1.6;color:#3D340F;">You are getting this because you asked for the guide at <a href="${site}" style="color:#3D340F;">stackdstudiosai.com</a>. We may send occasional updates and offers, never spam. Reply "unsubscribe" any time and we will take you off the list.</td></tr>
 </table></td></tr></table></body></html>`
 
   const { error } = await new Resend(key).emails.send({

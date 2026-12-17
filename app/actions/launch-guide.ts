@@ -1,10 +1,12 @@
 'use server'
 
 import { cookies } from 'next/headers'
+import { after } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { logSpam, overLength, spamReason } from '@/lib/spam-guard'
 import { GUIDE_COOKIE, makeGuideToken } from '@/lib/launch-guide-token'
 import { sendLaunchGuideEmail } from '@/lib/emails/launch-guide-email'
+import { sendOwnerAlert } from '@/lib/emails/form-emails'
 import { GUIDE_CONSENT_TEXT } from '@/components/tech/data'
 
 export type GuideResult = { ok: true; emailed: boolean } | { ok: false; error: string }
@@ -66,7 +68,10 @@ export async function requestLaunchGuide(raw: Record<string, unknown>): Promise<
       // Until the 'guide' kind is added to the table's check constraint, save it as 'other'.
       if (error?.code === '23514') ({ error } = await db.from('site_intake').insert({ ...row, kind: 'other' }))
       if (error) console.error(`[launch-guide] dash.site_intake insert failed: ${error.message}`)
-      else console.log(`[launch-guide] saved signup ${row.ref}`)
+      else {
+        console.log(`[launch-guide] saved signup ${row.ref}`)
+        after(() => sendOwnerAlert('Launch guide sign-up', [['Name', name], ['Email', email], ['Reference', row.ref]], email, name))
+      }
     }
   } else {
     console.error('[launch-guide] database not configured; signup NOT saved')

@@ -1,5 +1,7 @@
 import { logSpam, overLength, spamReason } from '@/lib/spam-guard'
 import { randomBytes } from 'crypto'
+import { after } from 'next/server'
+import { sendOwnerAlert } from '@/lib/emails/form-emails'
 import { createServerClient } from '@/lib/supabase-server'
 import { resendAccessEmail, sendWelcomeEmail } from '@/lib/emails/toolkit-emails'
 
@@ -109,6 +111,8 @@ export async function POST(request: Request) {
     console.error('[toolkit/subscribe] insert error', insertError)
     return Response.json({ error: 'Something went wrong. Try again.' }, { status: 500 })
   }
+
+  after(() => sendOwnerAlert('AI toolkit sign-up', [['First name', firstName], ['Email', rawEmail]], rawEmail, firstName))
 
   try {
     await sendWelcomeEmail({ email: rawEmail, first_name: firstName, token })

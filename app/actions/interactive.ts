@@ -1,5 +1,7 @@
 'use server'
 
+import { after } from 'next/server'
+import { sendInteractiveEmails } from '@/lib/emails/form-emails'
 import { logSpam, overLength, spamReason } from '@/lib/spam-guard'
 import { createServerClient } from '@/lib/supabase-server'
 import { FORMS, INTERACTIVE_CONSENT_TEXT, isTopic } from '@/components/interactive/forms'
@@ -12,7 +14,7 @@ const SAVE_ERROR = 'We could not save that right now. Please email Chanel@stackd
 
 /**
  * Every form on /interactive. Saves to dash.site_intake (Stackd Dash inbox) as kind 'other', with
- * answers.form = 'interactive-<topic>', so no database change is needed. Sends no email.
+ * answers.form = 'interactive-<topic>', so no database change is needed. Then emails the person a receipt and Chanel an alert.
  */
 export async function submitInteractive(raw: Record<string, unknown>): Promise<InteractiveResult> {
   const topic = raw?.topic
@@ -58,8 +60,9 @@ export async function submitInteractive(raw: Record<string, unknown>): Promise<I
 
   const { name, email, company, ...rest } = answers
   const context = typeof raw.context === 'string' ? raw.context.trim() : ''
+  const ref = 'STK-' + crypto.randomUUID().slice(0, 8).toUpperCase()
   const { error } = await db.from('site_intake').insert({
-    ref: 'STK-' + crypto.randomUUID().slice(0, 8).toUpperCase(),
+    ref,
     kind: 'other',
     name: name ?? '(email sign-up)',
     email,
@@ -75,5 +78,6 @@ export async function submitInteractive(raw: Record<string, unknown>): Promise<I
     console.error(`[interactive] ${topic} insert failed: ${error.message}`)
     return { ok: false, error: SAVE_ERROR }
   }
+  after(() => sendInteractiveEmails(topic, { db, ref, answers, context }))
   return { ok: true }
 }

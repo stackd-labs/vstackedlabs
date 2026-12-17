@@ -2,7 +2,9 @@
 
 import { appendFile, mkdir } from 'node:fs/promises'
 import path from 'node:path'
+import { after } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { sendIntakeEmails } from '@/lib/emails/form-emails'
 import { logSpam, overLength, spamReason } from '@/lib/spam-guard'
 import { KIND_STEP, STEPS, isKind } from '@/components/tech/intake-steps'
 
@@ -76,6 +78,7 @@ export async function submitIntake(raw: Record<string, unknown>): Promise<Intake
     })
     if (!error) {
       console.log(`[intake] saved ${kind} ${ref} to dash.site_intake`)
+      after(() => sendIntakeEmails(kind, { db, ref, answers }))
       return { ok: true, ref }
     }
     console.error(`[intake] dash.site_intake insert failed for ${kind} ${ref}: ${error.message}`)

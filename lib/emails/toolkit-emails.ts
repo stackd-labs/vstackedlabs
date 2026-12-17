@@ -49,18 +49,18 @@ function renderEmail({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${escapeHtml(greeting)}</title>
 </head>
-<body style="margin:0;padding:0;background:#0A0A0A;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#F5F0E8;">
-  <span style="display:none!important;visibility:hidden;mso-hide:all;font-size:1px;color:#0A0A0A;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">${escapeHtml(preheader)}</span>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#0A0A0A;padding:40px 16px;">
+<body style="margin:0;padding:0;background:#FFD84D;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#07080A;">
+  <span style="display:none!important;visibility:hidden;mso-hide:all;font-size:1px;color:#FFD84D;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">${escapeHtml(preheader)}</span>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFD84D;padding:40px 16px;">
     <tr>
       <td align="center">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
 
           <!-- Header -->
           <tr>
-            <td style="background:#0A0A0A;padding:8px 0 24px;">
-              <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#F5C518;font-size:18px;font-weight:800;letter-spacing:0.12em;">STACKD STUDIO</div>
-              <div style="font-size:12px;color:#888580;margin-top:4px;letter-spacing:0.04em;">AI Implementation for Small Business</div>
+            <td style="background:#FFD84D;padding:8px 0 24px;">
+              <div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#07080A;font-size:18px;font-weight:800;letter-spacing:0.12em;">STACKD STUDIO</div>
+              <div style="font-size:12px;color:#3D340F;margin-top:4px;letter-spacing:0.04em;">AI Implementation for Small Business</div>
             </td>
           </tr>
 
@@ -92,10 +92,10 @@ function renderEmail({
           <!-- Footer -->
           <tr>
             <td style="padding:24px 8px 8px;">
-              <p style="margin:0 0 6px;font-size:12px;color:#888580;">© 2026 Stackd Studios AI · A Hicks Virtual Solutions Company</p>
-              <p style="margin:0;font-size:12px;color:#888580;">
+              <p style="margin:0 0 6px;font-size:12px;color:#3D340F;">© 2026 Stackd Studios AI · A Hicks Virtual Solutions Company</p>
+              <p style="margin:0;font-size:12px;color:#3D340F;">
                 You received this because you requested The Small Business AI Toolkit.
-                <a href="${SITE_URL}" style="color:#F5C518;text-decoration:none;">Visit Stackd Studios AI</a>.
+                <a href="${SITE_URL}" style="color:#07080A;text-decoration:none;">Visit Stackd Studios AI</a>.
               </p>
             </td>
           </tr>
