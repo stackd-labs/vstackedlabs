@@ -86,6 +86,7 @@ export function TechCTA({ num, kinds }: { num?: number; kinds?: IntakeKind[] }) 
 const SOCIAL = [
   { label: 'Instagram', href: 'https://www.instagram.com/stackdstudiosai' },
   { label: 'TikTok', href: 'https://www.tiktok.com/@stackdstudiosai' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@StackdInteractive' },
   { label: 'X', href: 'https://x.com/stackdstudiosai' },
   { label: 'Discord', href: DISCORD_URL },
 ]
