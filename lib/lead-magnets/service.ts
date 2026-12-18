@@ -1,5 +1,5 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
-import { FREE_LOOK, isLinkKey, linkTarget } from '../links'
+import { FREE_LOOK, isLinkKey, linkTarget, UNSTUCK } from '../links'
 import { resourcesUrl } from '../site'
 import type { Deps } from './deps'
 import { renderEmail } from './email'
@@ -509,6 +509,12 @@ export async function resolveClick(
     return FREE_LOOK.url
   }
 
+  if (key === 'kit') {
+    // The private kit page, for this subscriber only. Without a valid token: the public page.
+    if (sub && magnet) return kitUrl(sub.unsubscribe_token)
+    return UNSTUCK.url
+  }
+
   if (key === 'pdf') {
     // Without a valid token there's no file to unlock: send them to the signup page instead.
     if (sub && magnet) return resourcesUrl(`/api/lead-magnets/download?t=${encodeURIComponent(sub.unsubscribe_token)}`)
@@ -530,6 +536,21 @@ export async function sampleAccess(deps: Deps, token: string | null): Promise<bo
   if (!token || token.length > 100) return false
   const sub = await deps.store.findSubscriberByToken(token).catch(() => null)
   return sub?.lead_magnet === 'free-look'
+}
+
+/** The Unstuck Kit's private kit page for one subscriber (the token can't be guessed). */
+export function kitUrl(token: string): string {
+  return resourcesUrl(`/unstuck/kit?t=${encodeURIComponent(token)}`)
+}
+
+/**
+ * True when the token belongs to an Unstuck Kit subscriber, so the private kit page can show. The
+ * kit is the same for everyone, so the page never shows anyone's own data either way.
+ */
+export async function kitAccess(deps: Deps, token: string | null): Promise<boolean> {
+  if (!token || token.length > 100) return false
+  const sub = await deps.store.findSubscriberByToken(token).catch(() => null)
+  return sub?.lead_magnet === 'unstuck'
 }
 
 /**

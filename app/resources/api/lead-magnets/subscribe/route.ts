@@ -45,10 +45,11 @@ export async function POST(req: Request) {
   if (!email) return oops(400, 'Please enter your email address.')
   if (!EMAIL_RE.test(email)) return oops(400, 'Please enter a valid email address.')
   // Lead magnets with a "What did you build it with?" dropdown: only the listed options are kept.
+  // An optional dropdown (the Unstuck Kit) saves null instead of stopping the signup.
   let builtWith: string | null = null
   if (magnet.builtWithOptions) {
     builtWith = typeof body.builtWith === 'string' && magnet.builtWithOptions.includes(body.builtWith) ? body.builtWith : null
-    if (!builtWith) return oops(400, 'Please choose what you built it with.')
+    if (!builtWith && !magnet.builtWithOptional) return oops(400, 'Please choose what you built it with.')
   }
   if (body.consent !== true) return oops(400, 'Please tick the box to agree before you continue.')
 

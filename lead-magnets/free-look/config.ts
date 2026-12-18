@@ -32,7 +32,7 @@ export const freeLook: LeadMagnetConfig = {
   links: ['sample', 'discord', 'rescue_form', 'self_audit', 'excel_waitlist', 'home'],
   pageLinks: ['discord', 'rescue_form', 'self_audit', 'excel_waitlist'],
   builtWithOptions: BUILT_WITH_OPTIONS,
-  // Someone who signs up here wants the free look: their Before You Launch or Self-Audit emails stop.
-  replaces: ['before-you-launch', 'self-audit'],
+  // Someone who signs up here wants the free look: their Before You Launch, Self-Audit or Unstuck Kit emails stop.
+  replaces: ['before-you-launch', 'self-audit', 'unstuck'],
   steps: freeLookSteps(() => FOUNDING),
 }

@@ -1,0 +1,73 @@
+/*
+ * "Save as PDF" for the Unstuck Kit. Only applies when the page has the full kit on it
+ * (.kit-print-root): the private kit page, or the landing page after the form. Everything that is
+ * not the kit, and doesn't contain it, is hidden (nav, footer, cookie notice, form, other sections),
+ * then the kit prints as plain black on white. Pages without the kit print as before.
+ */
+@media screen {
+  .kit-print-only {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm 14mm;
+  }
+
+  body:has(.kit-print-root) *:not(:has(.kit-print-root)):not(.kit-print-root):not(.kit-print-root *) {
+    display: none !important;
+  }
+
+  /* The wrappers around the kit: no dark backgrounds, grids, glows or big page padding. */
+  body:has(.kit-print-root),
+  body:has(.kit-print-root) *:has(.kit-print-root) {
+    background: #fff !important;
+    color: #000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+    position: static !important;
+  }
+  body:has(.kit-print-root) *:has(.kit-print-root)::before,
+  body:has(.kit-print-root) *:has(.kit-print-root)::after {
+    display: none !important;
+  }
+
+  .kit-print-root,
+  .kit-print-root * {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .kit-print-root .kit-card,
+  .kit-print-root .kit-copybox,
+  .kit-print-root code {
+    border-color: #9a9a9a !important;
+  }
+  .kit-print-root pre {
+    white-space: pre-wrap !important;
+    font-size: 11pt !important;
+  }
+  .kit-print-root .kit-noprint {
+    display: none !important;
+  }
+  .kit-print-root .kit-prompt,
+  .kit-print-root .kit-card,
+  .kit-print-root .kit-copybox,
+  .kit-print-root li {
+    break-inside: avoid;
+  }
+  .kit-print-root h1,
+  .kit-print-root h2,
+  .kit-print-root h3,
+  .kit-print-root h4 {
+    break-after: avoid;
+  }
+  .kit-print-root .kit-section {
+    margin-top: 10mm !important;
+  }
+}

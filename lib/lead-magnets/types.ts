@@ -92,5 +92,10 @@ export interface LeadMagnetConfig {
    * dash.site_intake answers.built_with and on the subscriber row (built_with).
    */
   builtWithOptions?: readonly string[]
+  /**
+   * The dropdown above is optional (the Unstuck Kit). Nothing picked, or anything not in the list,
+   * is saved as null instead of stopping the signup.
+   */
+  builtWithOptional?: boolean
   steps: readonly EmailStep[]
 }

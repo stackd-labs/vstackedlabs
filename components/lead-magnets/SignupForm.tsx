@@ -25,14 +25,19 @@ export interface SignupCopy {
   successLink: string
 }
 
-/** An extra required dropdown, sent in the request body as `name` (the free look's "What did you build it with?"). */
+/**
+ * An extra dropdown, sent in the request body as `name` (the free look's "What did you build it with?").
+ * Required unless `optional` is set (the Unstuck Kit's "What do you build with?").
+ */
 export interface SignupChoice {
   name: string
   label: string
   options: readonly string[]
   placeholder: string
-  /** Error shown when nothing is picked. */
+  /** Error shown when nothing is picked. Not used when the dropdown is optional. */
   missing: string
+  /** Optional dropdown: "(optional)" next to the label, and the form sends without a pick. */
+  optional?: boolean
 }
 
 const TRACKING = ['src', 'utm_source', 'utm_medium', 'utm_campaign'] as const
@@ -83,7 +88,7 @@ export default function SignupForm({
     e.preventDefault()
     setError('')
     if (!email.trim()) return setError('Please enter your email address.')
-    if (choice && !picked) return setError(choice.missing)
+    if (choice && !choice.optional && !picked) return setError(choice.missing)
     if (!consent) return setError('Please tick the box to agree before you continue.')
     setSending(true)
     const q = new URLSearchParams(window.location.search)
@@ -107,7 +112,7 @@ export default function SignupForm({
           consent,
           referrer: document.referrer || undefined,
           ...tracking,
-          ...(choice && { [choice.name]: picked }),
+          ...(choice && (picked || !choice.optional) && { [choice.name]: picked }),
           ...extra,
           ...guard.fields(),
         }),
@@ -192,16 +197,17 @@ export default function SignupForm({
         <div className="mb-5">
           <label htmlFor={id(choice.name)} className={label}>
             {choice.label}
+            {choice.optional && <span className="normal-case tracking-normal text-[var(--t-muted)]"> (optional)</span>}
           </label>
           <select
             id={id(choice.name)}
             name={choice.name}
-            required
+            required={!choice.optional}
             value={picked}
             onChange={(e) => setPicked(e.target.value)}
             className={`${input} appearance-none bg-[url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFD84D' stroke-width='2' fill='none'/%3E%3C/svg%3E")] bg-no-repeat bg-[position:right_16px_center] pr-10 ${picked ? '' : 'text-[#8A909A]'}`}
           >
-            <option value="" disabled>
+            <option value="" disabled={!choice.optional}>
               {choice.placeholder}
             </option>
             {choice.options.map((o) => (

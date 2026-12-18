@@ -6,7 +6,8 @@ import { mainSiteUrl, resourcesUrl } from './site'
  * Anything not in this list goes to the homepage, so the tracker can't be used as an open redirect.
  *
  * `pdf` is special: it resolves to the gated download for the subscriber's own lead magnet.
- * `sample` likewise resolves to the subscriber's private sample page (What a Free Look Finds).
+ * `sample` likewise resolves to the subscriber's private sample page (What a Free Look Finds), and
+ * `kit` to the subscriber's private kit page (the Unstuck Kit).
  */
 
 /** The permanent Discord invite. Use only this one. */
@@ -43,16 +44,25 @@ export const FREE_LOOK = {
 export const FREE_LOOK_CLAIM = FREE_LOOK.ready ? '[See what a free look finds](free_look)' : 'To claim yours, ask in #stackd-rescue.'
 
 /**
+ * The Unstuck Kit at /resources/unstuck (lead-magnets/unstuck/). Without a subscriber's token the
+ * `kit` link goes here, to the public page.
+ */
+export const UNSTUCK = {
+  url: resourcesUrl('/unstuck'),
+  ready: true,
+} as const
+
+/**
  * The Stackd Excel waitlist. Not confirmed yet: while it is null, `excel_waitlist` goes to the
  * Discord invite and no "Join the Excel waitlist" button is shown anywhere. Fill in the URL once
  * Chanel confirms it and the buttons appear.
  */
 export const EXCEL_WAITLIST_URL: string | null = null
 
-export const LINK_KEYS = ['pdf', 'sample', 'discord', 'self_audit', 'rescue_form', 'launch_guide', 'free_look', 'excel_waitlist', 'home'] as const
+export const LINK_KEYS = ['pdf', 'sample', 'discord', 'self_audit', 'rescue_form', 'launch_guide', 'free_look', 'excel_waitlist', 'kit', 'home'] as const
 export type LinkKey = (typeof LINK_KEYS)[number]
 
-/** Where each key goes. `pdf` and `sample` are filled in per subscriber by the tracker. */
+/** Where each key goes. `pdf`, `sample` and `kit` are filled in per subscriber by the tracker. */
 export function linkTarget(key: LinkKey): string {
   switch (key) {
     case 'discord':
@@ -69,6 +79,8 @@ export function linkTarget(key: LinkKey): string {
       return EXCEL_WAITLIST_URL ?? DISCORD_URL
     case 'sample':
       return FREE_LOOK.url
+    case 'kit':
+      return UNSTUCK.url
     case 'home':
     case 'pdf':
       return mainSiteUrl('/')

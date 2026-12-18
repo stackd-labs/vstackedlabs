@@ -9,7 +9,10 @@ email job is in `vercel.json`.
 The first lead magnet is **Before You Launch** at `stackdstudiosai.com/resources/launch-guide`.
 The second is the **8-Check Self-Audit** at `stackdstudiosai.com/resources/check` (short link
 `/check`), a quiz with its result on screen and an optional emailed report (see
-[The Self-Audit](#the-self-audit) below). The plumbing (tables, sender, cron, unsubscribe, click
+[The Self-Audit](#the-self-audit) below). The third is **What a Free Look Finds** at
+`/resources/founding`, and the fourth is **The Unstuck Kit** at `/resources/unstuck` (short link
+`/unstuck`), the first one built to bring people into the Discord (see
+[The Unstuck Kit](#the-unstuck-kit)). The plumbing (tables, sender, cron, unsubscribe, click
 tracking) is shared, so the next ones are a new folder and one registry line each, not new
 infrastructure.
 
@@ -59,6 +62,13 @@ Rules the code keeps:
     Someone in the free look sequence who opts in to the Self-Audit report (or signs up for Before
     You Launch) gets that email 1 only (the report, or the PDF); its later steps are `skipped` with
     reason `replaced by free-look`.
+  - The Unstuck Kit is replaced by all three (each lists `'unstuck'` in its `replaces`): their
+    sequences are closer to a paid next step, so they always win.
+    - Someone in Before You Launch, the Self-Audit or the free look who signs up for the Unstuck Kit
+      gets Unstuck email 1 (the kit) only; Unstuck steps 2 to 5 are `skipped` with reason
+      `replaced by <their slug>`, and their own sequence keeps going.
+    - Someone in the Unstuck sequence who signs up for any of the three: their still-scheduled
+      Unstuck steps are `skipped` with reason `replaced by <that slug>`, and the new sequence starts.
 - **Click tracker:** only redirects to keys in `lib/links.ts`, narrowed to the subscriber's lead
   magnet (or, for the Self-Audit results screen, to `rescue_form`, `discord` and `free_look`; or,
   for a page click `?p=<slug>`, to that lead magnet's `pageLinks`). Unknown keys go to the homepage
@@ -86,6 +96,9 @@ Rules the code keeps:
 | Self-Audit scoring (page and server share it) | `lib/lead-magnets/self-audit-score.ts` |
 | Free look switches (spots, turnaround, claimsOpen, spotsFull) | `lead-magnets/free-look/config.ts` (`FOUNDING`) |
 | The example free look for a made-up app (page, private page, email 1) | `lead-magnets/free-look/sample.ts` |
+| The Unstuck Kit's text (page, private kit page, Discord post) | `lead-magnets/unstuck/kit.ts` |
+| The weekly live switch (Unstuck email 4, kit "Where to go next") | `lead-magnets/unstuck/config.ts` (`WEEKLY_LIVE`) |
+| The Unstuck Kit's Discord post (generated, don't edit by hand) | `docs/unstuck-discord-post.md` (`npm run discord:unstuck`) |
 | Tests | `test/` (`npm test`) |
 | The list of lead magnets (and the /resources index) | `lib/lead-magnets/registry.ts` |
 | Gated files | `private/` |
@@ -228,6 +241,65 @@ It refuses (409) while `claimsOpen` is false or `spotsFull` is true, and a queue
 still waiting when claims close again is skipped, not sent. It sends straight away; anything left
 over goes with the next daily cron.
 
+## The Unstuck Kit
+
+```
+Bio link / Story polls with link stickers / Reddit and Facebook answers
+  -> /resources/unstuck (short link /unstuck): what's inside + prompt 01 to try (with a copy button)
+       its Discord button goes through the tracker as a page click (?p=unstuck, see "Page clicks")
+  -> form: first name (optional), email, "What do you build with?" (optional dropdown), consent
+       - built_with saved in dash.site_intake answers.built_with and on the subscriber row (null if skipped)
+  -> the full kit opens on screen (and scrolls into view), a copy button on every prompt
+  -> email 1 now: the private kit link (/resources/unstuck/kit?t=<subscriber token>) + the Discord invite
+     email 2 (day 2): read the error   email 3 (day 4): how to ask   email 4 (day 6): live or show your build
+     email 5 (day 9): free look or Rescue
+
+Discord members: the kit is posted in #resources as plain text (docs/unstuck-discord-post.md), no form.
+```
+
+**The kit is written once**, in `lead-magnets/unstuck/kit.ts`. The page's hero card and preview,
+the full kit after the form, the private kit page and the Discord post all read it. Copy buttons
+copy the text exactly as it is in `kit.ts` (not what's on screen), so there are never line numbers
+or extra spaces. After editing the kit, run `npm run discord:unstuck` and repost the messages that
+changed; `npm run test:resources` fails while `docs/unstuck-discord-post.md` is out of date.
+
+**The private kit page** (`/resources/unstuck/kit?t=<token>`) works like the free look's sample
+page: the subscriber's own random token, never expires, noindex. A wrong token shows "This link
+has expired or isn't valid" with a button back to `/resources/unstuck`. Its Discord button is
+tracked against that subscriber (step `null`).
+
+**Save as PDF.** There is no PDF file. On a page with the full kit on it, the browser's Print ->
+"Save as PDF" keeps only the kit (no nav, footer, form or copy buttons), black on white
+(`lead-magnets/unstuck/print.css`).
+
+**Copy clicks are not tracked** (decided 2026-12-19). The click log only records links that
+redirect, so it would need a new route; skipped for now.
+
+### The weekly live switch
+
+`WEEKLY_LIVE` in `lead-magnets/unstuck/config.ts`, `null` for now (waiting on Chanel's day and
+time). Set it like `{ day: 'Thursday', time: '7pm ET' }` and deploy. Emails read it when each one
+is sent; the pages with the next deploy. Then run `npm run discord:unstuck` and edit the last
+Discord message to match.
+
+| `WEEKLY_LIVE` | Email 4 | Kit "Where to go next" |
+| --- | --- | --- |
+| `null` (or an empty day or time) | version B, `show-your-build`: "What are you building?" | #help-desk and #show-your-build only |
+| set | version A, `live`: "Watch a broken app get fixed" | adds "The weekly live: Every {day} at {time}, we fix a broken AI-built app live." |
+
+### Emails
+
+| Step | Day | Versions (`variant`) |
+| --- | --- | --- |
+| 1 | 0 | one version: the private kit link + the Discord invite |
+| 2 | 2 | one version: read the error |
+| 3 | 4 | one version: how to ask |
+| 4 | 6 | `live` (version A) or `show-your-build` (version B), from `WEEKLY_LIVE` |
+| 5 | 9 | `free-look` while free look claims are open and spots aren't full (`FOUNDING` in `lead-magnets/free-look/config.ts`), otherwise `rescue` |
+
+"Discord joins" and "first #help-desk posts" happen in Discord, so they aren't in these tables:
+count them by hand for now.
+
 ## Add the next lead magnet
 
 1. Put the file in `private/` (e.g. `private/supabase-rls-cheatsheet.pdf`). Never `public/`.
@@ -279,6 +351,8 @@ LEAD_MAGNET_DEMO=1 NEXT_PUBLIC_SITE_URL=http://localhost:3100 CRON_SECRET=local 
 - Every email: http://localhost:3100/resources/api/lead-magnets/preview?i=0 (0 to 5, `&format=text`)
 - Every Self-Audit email variant: `...preview?m=self-audit&i=0` (0 to 16, from sample answers in
   `lead-magnets/self-audit/samples.ts`)
+- Unstuck Kit: http://localhost:3100/resources/unstuck (private kit page: the "Open the Unstuck Kit"
+  link in `.data/outbox/`), every version of its emails: `...preview?m=unstuck&i=0` (0 to 7)
 - Cron: `curl -H "Authorization: Bearer local" http://localhost:3100/resources/api/cron/lead-magnet-emails`
 - To make later steps due, edit `scheduled_for` in `.data/demo-db.json`.
 
@@ -569,6 +643,91 @@ join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
 where s.lead_magnet = 'free-look'
 group by 1, 2, 3
 order by 1, 2, 3;
+```
+
+### Unstuck Kit stats
+
+The main number for this funnel is **email 1's Discord click** (UNSTUCK STATS 4, row `email 1`,
+`people`). Discord joins and first #help-desk posts are counted in Discord, by hand for now.
+
+```sql
+-- UNSTUCK STATS 1 of 6: Unstuck Kit sign-ups per day (newest first)
+select date_trunc('day', created_at)::date as day, count(*) as signups
+from dash.lead_magnet_subscribers
+where lead_magnet = 'unstuck'
+group by 1
+order by 1 desc;
+```
+
+```sql
+-- UNSTUCK STATS 2 of 6: Unstuck Kit sign-ups by source (?src= first, then utm_source, then referrer site)
+select coalesce(source, utm_source, substring(referrer from '^https?://([^/]+)'), '(direct)') as source,
+       count(*) as signups
+from dash.lead_magnet_subscribers
+where lead_magnet = 'unstuck'
+group by 1
+order by 2 desc;
+```
+
+```sql
+-- UNSTUCK STATS 3 of 6: Unstuck Kit sign-ups by "What do you build with?" (optional, so expect some "(not given)")
+select coalesce(built_with, '(not given)') as built_with, count(*) as signups,
+       round(100.0 * count(*) / sum(count(*)) over (), 1) as pct
+from dash.lead_magnet_subscribers
+where lead_magnet = 'unstuck'
+group by 1
+order by 2 desc;
+```
+
+```sql
+-- UNSTUCK STATS 4 of 6: Discord clicks from each Unstuck email (and the page), against how many got that email
+-- (email 1 is the main number; 'page' = the public page's button, no subscriber, can be inflated;
+--  'kit page' = the private kit page's button, step null with a subscriber)
+with sent as (
+  select e.step, count(*) as sent
+  from dash.lead_magnet_email_sends e
+  join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
+  where s.lead_magnet = 'unstuck' and e.status = 'sent'
+  group by 1
+)
+select case when c.step is not null then 'email ' || c.step
+            when c.subscriber_id is null then 'page'
+            else 'kit page' end as place,
+       max(sent.sent) as emails_sent,
+       count(*) as clicks,
+       count(distinct c.subscriber_id) as people
+from dash.lead_magnet_clicks c
+left join sent on sent.step = c.step
+where c.lead_magnet = 'unstuck' and c.link_key = 'discord'
+group by 1
+order by 1;
+```
+
+```sql
+-- UNSTUCK STATS 5 of 6: free look and Rescue clicks from Unstuck email 5, by the version each person got
+select e.variant as version,
+       count(distinct e.subscriber_id) as email5_sent,
+       count(c.id) filter (where c.link_key = 'free_look') as free_look_clicks,
+       count(distinct c.subscriber_id) filter (where c.link_key = 'free_look') as free_look_people,
+       count(c.id) filter (where c.link_key = 'rescue_form') as rescue_clicks,
+       count(distinct c.subscriber_id) filter (where c.link_key = 'rescue_form') as rescue_people
+from dash.lead_magnet_email_sends e
+join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
+left join dash.lead_magnet_clicks c on c.subscriber_id = e.subscriber_id and c.step = 5 and c.lead_magnet = 'unstuck'
+where s.lead_magnet = 'unstuck' and e.step = 5 and e.status = 'sent'
+group by 1
+order by 1;
+```
+
+```sql
+-- UNSTUCK STATS 6 of 6: which version of each Unstuck email went out, and why steps were skipped
+select e.step, coalesce(e.variant, '(not sent)') as version, e.status,
+       case when e.status = 'skipped' then e.error end as skip_reason, count(*) as emails
+from dash.lead_magnet_email_sends e
+join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
+where s.lead_magnet = 'unstuck'
+group by 1, 2, 3, 4
+order by 1, 2, 3, 4;
 ```
 
 Things to know when reading the numbers:

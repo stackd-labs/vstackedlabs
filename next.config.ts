@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       { source: '/launch-guide', destination: '/resources/launch-guide', permanent: false },
       { source: '/check', destination: '/resources/check', permanent: false },
       { source: '/founding', destination: '/resources/founding', permanent: false },
+      { source: '/unstuck', destination: '/resources/unstuck', permanent: false },
       { source: '/work', destination: '/', permanent: false },
       // The guide used to be a public file; it is gated behind the signup form now.
       { source: '/Stackd-Before-You-Launch-Checklist.pdf', destination: '/#launch-guide', permanent: false },

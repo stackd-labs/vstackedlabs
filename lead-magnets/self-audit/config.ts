@@ -12,6 +12,7 @@ export const selfAudit: LeadMagnetConfig = {
   links: ['discord', 'self_audit', 'rescue_form', 'launch_guide', 'free_look', 'home'],
   usesResult: true,
   // Its emails cover the same ground, so someone who opts in here stops getting Before You Launch.
-  replaces: ['before-you-launch'],
+  // The Unstuck Kit is the Discord funnel: this one is closer to a paid next step, so it wins.
+  replaces: ['before-you-launch', 'unstuck'],
   steps: STEPS,
 }
