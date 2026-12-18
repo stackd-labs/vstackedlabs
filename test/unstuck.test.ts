@@ -404,7 +404,7 @@ test('the kit: 5 routine steps, 12 prompts numbered 1 to 12, copy text is clean 
 })
 
 test('the Discord post: generated from the kit, the committed file is up to date, every message under 2,000 characters, prompts in code blocks', () => {
-  const committed = readFileSync(path.join(import.meta.dirname, '..', 'docs', 'unstuck-discord-post.md'), 'utf8')
+  const committed = readFileSync(path.join(import.meta.dirname, '..', 'docs', 'unstuck-discord-post.md'), 'utf8').replace(/\r\n/g, '\n') // a Windows checkout may have CRLF
   assert.equal(committed, discordDoc(WEEKLY_LIVE), 'docs/unstuck-discord-post.md is out of date: run npm run discord:unstuck')
   for (const live of [null, { day: 'Wednesday', time: '6:30pm ET' }]) {
     const msgs = discordMessages(live)
