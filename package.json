@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "discord:unstuck": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs scripts/unstuck-discord-post.ts",
+    "test:resources": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./test/register.mjs --test \"test/*.test.ts\""
   },
   "dependencies": {
     "@stripe/stripe-js": "^9.2.0",
