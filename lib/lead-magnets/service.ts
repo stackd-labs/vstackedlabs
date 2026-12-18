@@ -105,6 +105,8 @@ export interface SignupInput {
   result?: { id: string; token: string } | null
   /** "What did you build it with?" (lead magnets with `builtWithOptions`), already checked against the list. */
   builtWith?: string | null
+  /** "What kind of work are you looking for?" (lead magnets with `workInterestOptions`), already checked. Saved in site_intake only. */
+  workInterest?: string | null
 }
 
 export type SignupOutcome =
@@ -208,6 +210,7 @@ export async function signup(deps: Deps, input: SignupInput): Promise<SignupOutc
         ...(input.utm_campaign && { utm_campaign: input.utm_campaign }),
         ...(pending && resultIntakeAnswers(pending)),
         ...(input.builtWith && { built_with: input.builtWith }),
+        ...(input.workInterest && { work_interest: input.workInterest }),
       },
     })
   } catch (e) {
@@ -312,6 +315,8 @@ export interface CronSummary {
   skipped: number
   /** Rows another run claimed first. */
   raced: number
+  /** Rows of a `giveWay` sequence moved to the next day (another sequence's email came first). */
+  deferred: number
   /** True if the run stopped on its time or row budget with rows possibly left. */
   partial: boolean
 }
@@ -327,7 +332,7 @@ export async function runDueSends(deps: Deps, opts: { batch?: number; maxRows?: 
   const maxRows = opts.maxRows ?? 500
   const deadline = Date.now() + (opts.budgetMs ?? 45_000)
   const runStart = deps.now().toISOString()
-  const summary: CronSummary = { sent: 0, failed: 0, skipped: 0, raced: 0, partial: false }
+  const summary: CronSummary = { sent: 0, failed: 0, skipped: 0, raced: 0, deferred: 0, partial: false }
   let handled = 0
 
   while (true) {
@@ -358,7 +363,19 @@ export async function runDueSends(deps: Deps, opts: { batch?: number; maxRows?: 
   return summary
 }
 
-async function processSend(deps: Deps, row: SendRow): Promise<'sent' | 'failed' | 'skipped'> {
+/** How long after another sequence's email a `giveWay` sequence waits before sending its own. */
+export const GIVE_WAY_MS = 20 * 60 * 60_000
+
+/**
+ * True when the same email address, under any other lead magnet (still subscribed), was sent an
+ * email in the last GIVE_WAY_MS or has one due now (scheduled, or being sent by this run).
+ */
+async function givesWayNow(deps: Deps, sub: Subscriber): Promise<boolean> {
+  const now = deps.now()
+  return deps.store.otherSequenceActivity(sub.email, sub.id, new Date(now.getTime() - GIVE_WAY_MS).toISOString(), now.toISOString())
+}
+
+async function processSend(deps: Deps, row: SendRow): Promise<'sent' | 'failed' | 'skipped' | 'deferred'> {
   const { store } = deps
   const skip = async (reason: string) => {
     await store.updateSend(row.id, { status: 'skipped', error: reason })
@@ -371,6 +388,14 @@ async function processSend(deps: Deps, row: SendRow): Promise<'sent' | 'failed' 
   if (!magnet) return skip(`unknown lead magnet ${sub.lead_magnet}`)
   const def = stepOf(magnet, row.step)
   if (!def) return skip(`no step ${row.step} in ${magnet.slug}`)
+  if (magnet.giveWay && row.step !== magnet.steps[0].step && (await givesWayNow(deps, sub))) {
+    // Another sequence's email went to this address recently or is due now: try again tomorrow.
+    // The claim counted an attempt; a postponed send hasn't been tried, so it gets it back.
+    const next = new Date(deps.now().getTime() + DAY_MS).toISOString()
+    await store.updateSend(row.id, { status: 'scheduled', scheduled_for: next, attempts: row.attempts - 1, error: null })
+    console.log(`[lead-magnets] cron: ${magnet.slug} step ${row.step} moved a day (another sequence's email is due or just went out)`)
+    return 'deferred'
+  }
   try {
     // The send row id is the idempotency key: a retry of the same row can't email twice.
     const { id, variant } = await sendStep(deps, magnet, sub, def, row.id)
@@ -510,8 +535,9 @@ export async function resolveClick(
   }
 
   if (key === 'kit') {
-    // The private kit page, for this subscriber only. Without a valid token: the public page.
-    if (sub && magnet) return kitUrl(sub.unsubscribe_token)
+    // The private kit page of the kit this subscriber joined, for them only. Without a valid token:
+    // the Unstuck Kit's public page, as before.
+    if (sub && magnet?.kitPath) return kitUrl(sub.unsubscribe_token, magnet.kitPath)
     return UNSTUCK.url
   }
 
@@ -538,19 +564,23 @@ export async function sampleAccess(deps: Deps, token: string | null): Promise<bo
   return sub?.lead_magnet === 'free-look'
 }
 
-/** The Unstuck Kit's private kit page for one subscriber (the token can't be guessed). */
-export function kitUrl(token: string): string {
-  return resourcesUrl(`/unstuck/kit?t=${encodeURIComponent(token)}`)
+/**
+ * A private kit page for one subscriber (the token can't be guessed). `kitPath` is the lead magnet's
+ * (LeadMagnetConfig.kitPath); without it, the Unstuck Kit's.
+ */
+export function kitUrl(token: string, kitPath = '/unstuck/kit'): string {
+  return resourcesUrl(`${kitPath}?t=${encodeURIComponent(token)}`)
 }
 
 /**
- * True when the token belongs to an Unstuck Kit subscriber, so the private kit page can show. The
- * kit is the same for everyone, so the page never shows anyone's own data either way.
+ * True when the token belongs to a subscriber of `slug` (default the Unstuck Kit), so that kit's
+ * private page can show. A kit is the same for everyone, so the page never shows anyone's own data
+ * either way, and a token from one funnel never opens another funnel's kit.
  */
-export async function kitAccess(deps: Deps, token: string | null): Promise<boolean> {
+export async function kitAccess(deps: Deps, token: string | null, slug = 'unstuck'): Promise<boolean> {
   if (!token || token.length > 100) return false
   const sub = await deps.store.findSubscriberByToken(token).catch(() => null)
-  return sub?.lead_magnet === 'unstuck'
+  return sub?.lead_magnet === slug
 }
 
 /**

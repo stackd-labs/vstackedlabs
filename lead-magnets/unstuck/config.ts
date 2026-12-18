@@ -28,6 +28,8 @@ export const unstuck: LeadMagnetConfig = {
   pageLinks: ['discord'],
   builtWithOptions: BUILT_WITH_OPTIONS,
   builtWithOptional: true,
+  // Where the `kit` link sends a subscriber, with their own token.
+  kitPath: '/unstuck/kit',
   // No `replaces`: Before You Launch, the Self-Audit and the free look each list 'unstuck' in theirs,
   // so their (Rescue-side) sequence always wins over this one, in both directions.
   steps: unstuckSteps(

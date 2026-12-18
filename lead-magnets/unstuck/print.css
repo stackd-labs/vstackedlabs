@@ -1,5 +1,5 @@
 /*
- * "Save as PDF" for the Unstuck Kit. Only applies when the page has the full kit on it
+ * "Save as PDF" for a kit page (the Unstuck Kit, the Starter Kit). Only applies when the page has the full kit on it
  * (.kit-print-root): the private kit page, or the landing page after the form. Everything that is
  * not the kit, and doesn't contain it, is hidden (nav, footer, cookie notice, form, other sections),
  * then the kit prints as plain black on white. Pages without the kit print as before.

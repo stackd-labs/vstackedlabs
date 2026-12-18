@@ -26,7 +26,9 @@ const nextConfig: NextConfig = {
       { source: '/check', destination: '/resources/check', permanent: false },
       { source: '/founding', destination: '/resources/founding', permanent: false },
       { source: '/unstuck', destination: '/resources/unstuck', permanent: false },
-      { source: '/work', destination: '/', permanent: false },
+      // Was '/work' -> '/' (April 2026, "hide /work page from users"). Now the Starter Kit's short link.
+      // Exact match only: the portfolio images under /work/*.jpg are not affected.
+      { source: '/work', destination: '/resources/work', permanent: false },
       // The guide used to be a public file; it is gated behind the signup form now.
       { source: '/Stackd-Before-You-Launch-Checklist.pdf', destination: '/#launch-guide', permanent: false },
       ...REMOVED_ROUTES.map((source) => ({ source, destination: '/', permanent: false })),

@@ -152,6 +152,20 @@ export function createSupabaseStore(): Store | null {
       return (count ?? 0) > 0
     },
 
+    async otherSequenceActivity(email, exceptSubscriberId, sentSinceIso, dueByIso) {
+      const { data: others, error } = await db.from(SUBSCRIBERS).select('id').eq('email', email).neq('id', exceptSubscriberId).is('unsubscribed_at', null)
+      if (error) fail('other sequences lookup', error)
+      const ids = ((others as { id: string }[] | null) ?? []).map((o) => o.id)
+      if (!ids.length) return false
+      const { count, error: sendsError } = await db
+        .from(SENDS)
+        .select('id', { count: 'exact', head: true })
+        .in('subscriber_id', ids)
+        .or(`and(status.eq.sent,sent_at.gte."${sentSinceIso}"),and(status.in.(scheduled,sending),scheduled_for.lte."${dueByIso}")`)
+      if (sendsError) fail('other sequences sends', sendsError)
+      return (count ?? 0) > 0
+    },
+
     async subscriberIdsSentVariant(leadMagnet, step, variant) {
       const ids: string[] = []
       const PAGE = 1000

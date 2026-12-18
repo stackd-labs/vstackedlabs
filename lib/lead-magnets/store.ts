@@ -118,6 +118,12 @@ export interface Store {
   /** True when the subscriber has any step still scheduled (their sequence is running). */
   hasScheduled(subscriberId: string): Promise<boolean>
   /**
+   * For sequences that give way (LeadMagnetConfig.giveWay): true when the same email address, under
+   * any other subscriber row that hasn't unsubscribed, has a send that went out at or after
+   * `sentSinceIso`, or one scheduled or sending that is due by `dueByIso`.
+   */
+  otherSequenceActivity(email: string, exceptSubscriberId: string, sentSinceIso: string, dueByIso: string): Promise<boolean>
+  /**
    * Subscribers of a lead magnet who were sent this version of this step and haven't unsubscribed
    * (the free look's "spots are open" email goes to everyone who got email 2's 'closed' version).
    */

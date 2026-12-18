@@ -146,6 +146,15 @@ export function createDemoStore(dir: string = DEMO_DIR): Store {
     async hasScheduled(subscriberId) {
       return load().sends.some((s) => s.subscriber_id === subscriberId && s.status === 'scheduled')
     },
+    async otherSequenceActivity(email, exceptSubscriberId, sentSinceIso, dueByIso) {
+      const db = load()
+      const ids = new Set(db.subscribers.filter((s) => s.email === email && s.id !== exceptSubscriberId && !s.unsubscribed_at).map((s) => s.id))
+      return db.sends.some(
+        (s) =>
+          ids.has(s.subscriber_id) &&
+          ((s.status === 'sent' && (s.sent_at ?? '') >= sentSinceIso) || ((s.status === 'scheduled' || s.status === 'sending') && s.scheduled_for <= dueByIso)),
+      )
+    },
     async subscriberIdsSentVariant(leadMagnet, step, variant) {
       const db = load()
       const live = new Set(db.subscribers.filter((s) => s.lead_magnet === leadMagnet && !s.unsubscribed_at).map((s) => s.id))

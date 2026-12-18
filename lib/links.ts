@@ -7,7 +7,7 @@ import { mainSiteUrl, resourcesUrl } from './site'
  *
  * `pdf` is special: it resolves to the gated download for the subscriber's own lead magnet.
  * `sample` likewise resolves to the subscriber's private sample page (What a Free Look Finds), and
- * `kit` to the subscriber's private kit page (the Unstuck Kit).
+ * `kit` to the subscriber's private kit page (the Unstuck Kit, the Starter Kit: whichever they joined).
  */
 
 /** The permanent Discord invite. Use only this one. */
@@ -53,11 +53,20 @@ export const UNSTUCK = {
 } as const
 
 /**
- * The Stackd Excel waitlist. Not confirmed yet: while it is null, `excel_waitlist` goes to the
- * Discord invite and no "Join the Excel waitlist" button is shown anywhere. Fill in the URL once
- * Chanel confirms it and the buttons appear.
+ * The First Paid Task Starter Kit at /resources/work (lead-magnets/starter-kit/), for Stackd Excel
+ * workers. Short link /work (next.config.ts).
  */
-export const EXCEL_WAITLIST_URL: string | null = null
+export const STARTER_KIT = {
+  url: resourcesUrl('/work'),
+  ready: true,
+} as const
+
+/**
+ * The Stackd Excel waitlist (confirmed 2026-12-19: app/(public)/waitlist on the Excel repo's master,
+ * which the live site runs). Set back to null to hide every "Join the Excel waitlist" button again:
+ * `excel_waitlist` then goes to the Discord invite and Starter Kit email 4 sends its Discord version.
+ */
+export const EXCEL_WAITLIST_URL: string | null = 'https://excel.stackdstudiosai.com/waitlist'
 
 export const LINK_KEYS = ['pdf', 'sample', 'discord', 'self_audit', 'rescue_form', 'launch_guide', 'free_look', 'excel_waitlist', 'kit', 'home'] as const
 export type LinkKey = (typeof LINK_KEYS)[number]

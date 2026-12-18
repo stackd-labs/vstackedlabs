@@ -106,7 +106,7 @@ const linkIn = (text: string, label: string) => text.match(new RegExp(`${label}:
 // ─── Signup and the private kit link ───────────────────────────────────────────────────────────
 
 test('it is the fourth lead magnet on /resources, with the /unstuck path and ready link', () => {
-  assert.equal(LEAD_MAGNETS.at(-1), unstuck)
+  assert.equal(LEAD_MAGNETS[3], unstuck)
   assert.equal(unstuck.slug, 'unstuck')
   assert.equal(unstuck.path, '/unstuck')
   assert.equal(UNSTUCK.ready, true)

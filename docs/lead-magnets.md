@@ -300,6 +300,103 @@ Discord message to match.
 "Discord joins" and "first #help-desk posts" happen in Discord, so they aren't in these tables:
 count them by hand for now.
 
+## The First Paid Task Starter Kit
+
+The fifth funnel, and the first for **Stackd Excel workers** instead of builders. Its links point to
+Stackd Excel (excel.stackdstudiosai.com), not Rescue.
+
+```
+TikTok / Facebook remote-work groups / affiliates / (later) the Excel waitlist
+  -> /resources/work (short link /work): the problem, what's inside, red flags 01 to 03 as a preview
+  -> form: first name (optional), email, "What kind of work are you looking for?" (required), consent
+       - work_interest saved in dash.site_intake answers.work_interest ONLY (no subscriber column, no SQL)
+  -> the full kit opens on screen (and scrolls into view); its waitlist and Discord buttons are page clicks (?p=starter-kit)
+  -> email 1 now: the private kit link (/resources/work/kit?t=<subscriber token>) + "workers never pay"
+     email 2 (day 2): 12 signs a job offer isn't real (forwardable)   email 3 (day 4): how levels work
+     email 4 (day 6): save your spot on the Excel waitlist             email 5 (day 9): you're not doing this alone
+```
+
+**The kit is written once**, in `lead-magnets/starter-kit/kit.ts`: the hero card and preview (red
+flags 01 to 03), the full kit after the form, the private kit page and email 2's list all read it.
+
+**The private kit page** (`/resources/work/kit?t=<token>`) works like the Unstuck Kit's: the
+subscriber's own random token, never expires, noindex, and only a Starter Kit subscriber's token
+opens it (an Unstuck Kit token doesn't, and the other way round). A wrong token shows "This link has
+expired or isn't valid" with a button back to `/resources/work`. The `kit` link key sends each
+subscriber to the kit they joined (`kitPath` in each config); without a valid token it still goes to
+the Unstuck Kit's public page, as before.
+
+**Save as PDF**: the same print stylesheet as the Unstuck Kit (`lead-magnets/unstuck/print.css`).
+On paper the buttons become their addresses.
+
+**Short link `/work`** replaces the old `/work -> /` redirect from April 2026 ("hide /work page from
+users"). It matches `/work` exactly, so the portfolio images under `/work/*.jpg` are not affected.
+
+### What the kit says about Stackd Excel (checked against the code)
+
+Sections 2 and 3 of the kit and email 3 describe Excel as the code on `stackd-labs/stackd-marketplace`
+`master` (1beb5b2, what the live site runs) works, checked 2026-12-19. If Excel changes, check these
+again:
+
+- Fixed-price work only (`HOURLY_WORK_ENABLED = false` in `lib/work-types.ts`): **tasks** (set pay
+  per spot, always claimed) and **projects** (one total price). Both need a deadline. Shifts and jobs
+  are paused, so the kit never mentions them.
+- Projects are "Talent apply, I choose" (default, apply with a short note) or "First qualified talent
+  claims it". Clients can also invite. New workers hold one piece of work at a time.
+- Listings are reviewed by Stackd and paid for by the client before they open. Work: submit, Stackd
+  may review, client approves or asks for changes (up to the listing's revisions), pay goes to the
+  balance, cash out to a bank account through Stripe. The client's fee is never taken from the pay.
+- **Cashing out a small balance early has a worker fee**, so the promise is always "Workers never pay
+  to join, browse, apply or qualify on Stackd." (Excel's own footer wording), never "workers never pay".
+- Six levels: Starter, Support, Skilled, Builder, Specialist, Lead. Up through verified skills,
+  finished work, client rating and on-time rate; Lead also needs a Stackd leadership review.
+- Skill checks: a sample batch, scenario questions or a practical task; most graded at once, some
+  reviewed by a person who leaves a note on a fail; retry after a wait; no timer.
+
+**The Excel waitlist page needs a copy update before this goes live.** As of 2026-12-19 it still
+says "Paid tasks, projects, shifts and jobs" and "from $24 remote tasks up to senior projects", and
+its meta description lists shifts and jobs. Rhona is fixing that in a separate Excel repo PR.
+
+### One inbox, one email a day (`giveWay`)
+
+The Starter Kit has no `replaces` either way: someone in a builder funnel and the Starter Kit gets
+both, since the topics don't overlap. Instead it **gives way** (`giveWay: true`): when the cron is
+about to send Starter Kit step 2 to 5, and the same email address (under any other lead magnet, still
+subscribed) was sent one of our emails in the last 20 hours, or has one scheduled and due now, the
+Starter Kit email moves to the next day (status back to `scheduled`, the attempt not counted). The
+cron summary counts these as `deferred`. Email 1 still goes out at signup, and the builder funnels
+never wait. Example: someone who joins the Unstuck Kit and the Starter Kit on the same day gets the
+Unstuck emails on days 0/2/4/6/9 and the Starter Kit's on 0/3/5/7/10.
+
+### Emails
+
+| Step | Day | Versions (`variant`) |
+| --- | --- | --- |
+| 1 | 0 | one version: the private kit link + the "workers never pay" promise |
+| 2 | 2 | one version: the 12 red flags (names only), "Got this from a friend?" line on top linking `stackdstudiosai.com/work?src=forward` (not tracked as the subscriber's click; forwarded sign-ups show as source `forward`) |
+| 3 | 4 | one version: how levels work |
+| 4 | 6 | `waitlist` (version A) while `EXCEL_WAITLIST_URL` in `lib/links.ts` is set, `discord` (version B) while it's `null` |
+| 5 | 9 | one version: the Discord and Stackd Learn (coming) |
+
+Any step can land a day later than this because of `giveWay`.
+
+**Setting `EXCEL_WAITLIST_URL`** (done in this PR) also changed two Free Look places: email 3 ("Your
+other founding perks") gets a "Join the Excel waitlist" button, and step 03 on `/resources/founding`
+gets one too. Set it back to `null` to hide them all and send Starter Kit email 4 version B.
+
+### Later: send the kit after someone joins the Excel waitlist
+
+Not built (it needs a change in the Excel repo). How it could work: after the Excel waitlist form
+saves a worker (`intent` work or both), its server action calls our subscribe route **server-side**
+(`POST https://www.stackdstudiosai.com/resources/api/lead-magnets/subscribe` with
+`leadMagnet: 'starter-kit'`, `src: 'excel-waitlist'`, and `workInterest` mapped from its "What can you
+do?" answer, or "Not sure yet"). Consent: the Excel waitlist form today has **no** marketing consent
+box ("We only email you about your spot and launch"), so consent can't carry over. Chanel would add a
+separate, unticked checkbox to that form ("Also send me the free starter kit and a few short emails")
+and only call our route when it's ticked, passing `consent: true` and the wording shown. Our route
+would also need a way to accept a trusted server call (for example a shared secret header that skips
+the honeypot and fill-time checks), since those are built for browsers.
+
 ## Add the next lead magnet
 
 1. Put the file in `private/` (e.g. `private/supabase-rls-cheatsheet.pdf`). Never `public/`.
@@ -353,6 +450,8 @@ LEAD_MAGNET_DEMO=1 NEXT_PUBLIC_SITE_URL=http://localhost:3100 CRON_SECRET=local 
   `lead-magnets/self-audit/samples.ts`)
 - Unstuck Kit: http://localhost:3100/resources/unstuck (private kit page: the "Open the Unstuck Kit"
   link in `.data/outbox/`), every version of its emails: `...preview?m=unstuck&i=0` (0 to 7)
+- Starter Kit: http://localhost:3100/resources/work (private kit page: the "Open the starter kit"
+  link in `.data/outbox/`), every version of its emails: `...preview?m=starter-kit&i=0` (0 to 5)
 - Cron: `curl -H "Authorization: Bearer local" http://localhost:3100/resources/api/cron/lead-magnet-emails`
 - To make later steps due, edit `scheduled_for` in `.data/demo-db.json`.
 
@@ -726,6 +825,79 @@ select e.step, coalesce(e.variant, '(not sent)') as version, e.status,
 from dash.lead_magnet_email_sends e
 join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
 where s.lead_magnet = 'unstuck'
+group by 1, 2, 3, 4
+order by 1, 2, 3, 4;
+```
+
+### Starter Kit stats
+
+The main number for this funnel is **email 4's waitlist click** (STARTER STATS 4, row `email 4`,
+`people`). Completed Excel waitlist sign-ups are in the Excel app, not here: the Excel waitlist
+doesn't record where people came from yet.
+
+```sql
+-- STARTER STATS 1 of 5: Starter Kit sign-ups per day (newest first)
+select date_trunc('day', created_at)::date as day, count(*) as signups
+from dash.lead_magnet_subscribers
+where lead_magnet = 'starter-kit'
+group by 1
+order by 1 desc;
+```
+
+```sql
+-- STARTER STATS 2 of 5: Starter Kit sign-ups by source (?src= first, then utm_source, then referrer site; 'forward' = email 2's friend line)
+select coalesce(source, utm_source, substring(referrer from '^https?://([^/]+)'), '(direct)') as source,
+       count(*) as signups
+from dash.lead_magnet_subscribers
+where lead_magnet = 'starter-kit'
+group by 1
+order by 2 desc;
+```
+
+```sql
+-- STARTER STATS 3 of 5: Starter Kit sign-ups by "What kind of work are you looking for?" (from dash.site_intake)
+select coalesce(i.answers->>'work_interest', '(not given)') as work_interest, count(*) as signups,
+       round(100.0 * count(*) / sum(count(*)) over (), 1) as pct
+from dash.lead_magnet_subscribers s
+join dash.site_intake i on i.id = s.intake_id
+where s.lead_magnet = 'starter-kit'
+group by 1
+order by 2 desc;
+```
+
+```sql
+-- STARTER STATS 4 of 5: Excel waitlist clicks from each Starter Kit email (and the pages), against how many got that email
+-- (email 4 is the main number; 'page' = the public page's button after the form, no subscriber, can be inflated;
+--  'kit page' = the private kit page's button, step null with a subscriber)
+with sent as (
+  select e.step, count(*) as sent
+  from dash.lead_magnet_email_sends e
+  join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
+  where s.lead_magnet = 'starter-kit' and e.status = 'sent'
+  group by 1
+)
+select case when c.step is not null then 'email ' || c.step
+            when c.subscriber_id is null then 'page'
+            else 'kit page' end as place,
+       max(sent.sent) as emails_sent,
+       count(*) as clicks,
+       count(distinct c.subscriber_id) as people
+from dash.lead_magnet_clicks c
+left join sent on sent.step = c.step
+where c.lead_magnet = 'starter-kit' and c.link_key = 'excel_waitlist'
+group by 1
+order by 1;
+```
+
+```sql
+-- STARTER STATS 5 of 5: which version of each Starter Kit email went out, how many were moved a day (giveWay), and why steps were skipped
+select e.step, coalesce(e.variant, case when e.status = 'sent' then '(one version)' else '(not sent)' end) as version, e.status,
+       case when e.status = 'skipped' then e.error end as skip_reason,
+       count(*) as emails,
+       count(*) filter (where e.sent_at::date > (s.created_at + make_interval(days => (array[0,2,4,6,9])[e.step]))::date) as sent_later_than_planned
+from dash.lead_magnet_email_sends e
+join dash.lead_magnet_subscribers s on s.id = e.subscriber_id
+where s.lead_magnet = 'starter-kit'
 group by 1, 2, 3, 4
 order by 1, 2, 3, 4;
 ```

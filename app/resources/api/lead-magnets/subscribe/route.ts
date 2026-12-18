@@ -18,7 +18,7 @@ const oops = (status: number, error: string) => reply(status, { ok: false, error
 /**
  * POST /resources/api/lead-magnets/subscribe
  * Body: { leadMagnet, firstName?, email, consent, hp_ref, elapsedMs, src?, utm_source?, utm_medium?,
- * utm_campaign?, referrer?, resultId?, resultToken? }. The Self-Audit also sends the id and one-time
+ * utm_campaign?, referrer?, resultId?, resultToken?, builtWith?, workInterest? }. The Self-Audit also sends the id and one-time
  * token it got back from /api/lead-magnets/results, so the opt-in is linked to that result. Short, friendly errors for people; details go to the server log.
  */
 export async function POST(req: Request) {
@@ -51,6 +51,12 @@ export async function POST(req: Request) {
     builtWith = typeof body.builtWith === 'string' && magnet.builtWithOptions.includes(body.builtWith) ? body.builtWith : null
     if (!builtWith && !magnet.builtWithOptional) return oops(400, 'Please choose what you built it with.')
   }
+  // The Starter Kit's "What kind of work are you looking for?": required, only the listed options kept.
+  let workInterest: string | null = null
+  if (magnet.workInterestOptions) {
+    workInterest = typeof body.workInterest === 'string' && magnet.workInterestOptions.includes(body.workInterest) ? body.workInterest : null
+    if (!workInterest) return oops(400, "Please choose what kind of work you're looking for.")
+  }
   if (body.consent !== true) return oops(400, 'Please tick the box to agree before you continue.')
 
   const spam = spamReason(body, { email: 'email', names: ['firstName'], minMs: 1500 })
@@ -80,6 +86,7 @@ export async function POST(req: Request) {
       referrer: opt(body.referrer, 500),
       result: resultId && resultToken ? { id: resultId, token: resultToken } : null,
       builtWith,
+      workInterest,
     })
     if (result.kind === 'rate_limited') {
       console.warn(`[lead-magnets] ${magnet.slug}: per-IP signup limit hit`)

@@ -23,6 +23,12 @@ export interface EmailContent {
   /** The grey line inboxes show next to the subject. */
   preview: string
   blocks: Block[]
+  /**
+   * A short line in small grey text above the greeting (Starter Kit email 2: "Got this from a
+   * friend?"), ending in a plain public link. Not tracked: a forwarded email's clicks aren't the
+   * subscriber's own.
+   */
+  topNote?: { text: string; linkText: string; href: string }
   /** Saved on the send row when a step has more than one version (e.g. 'fallback'). */
   variant?: string
 }
@@ -97,5 +103,21 @@ export interface LeadMagnetConfig {
    * is saved as null instead of stopping the signup.
    */
   builtWithOptional?: boolean
+  /**
+   * A required "What kind of work are you looking for?" dropdown (the Starter Kit). The answer is
+   * saved in dash.site_intake answers.work_interest only: there is no subscriber column for it.
+   */
+  workInterestOptions?: readonly string[]
+  /**
+   * The private kit page under /resources (e.g. '/unstuck/kit'). The `kit` link sends a subscriber of
+   * this lead magnet there with their own token, and only they can open it.
+   */
+  kitPath?: string
+  /**
+   * This sequence gives way to the others (the Starter Kit): if the same email address was sent
+   * another lead magnet's email in the last 20 hours, or has one due in the same cron run, this
+   * one's step 2+ moves to the next day. Email 1 still goes out at signup. The others never wait.
+   */
+  giveWay?: boolean
   steps: readonly EmailStep[]
 }

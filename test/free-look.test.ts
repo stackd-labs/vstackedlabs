@@ -10,7 +10,7 @@ import { getLeadMagnet } from '../lib/lead-magnets/registry'
 import { queueOnDemand, resolveClick, resultClickRef, runDueSends, sampleAccess, saveResult, signup, type SignupInput } from '../lib/lead-magnets/service'
 import { createDemoStore } from '../lib/lead-magnets/store-demo'
 import type { Store } from '../lib/lead-magnets/store'
-import { DISCORD_URL, FREE_LOOK, RESCUE_FORM_URL, SELF_AUDIT } from '../lib/links'
+import { DISCORD_URL, EXCEL_WAITLIST_URL, FREE_LOOK, RESCUE_FORM_URL, SELF_AUDIT } from '../lib/links'
 import { FOUNDING } from '../lead-magnets/free-look/config'
 import { email1, email2, email3, email4, spotsOpen, SPOTS_OPEN_STEP } from '../lead-magnets/free-look/emails'
 import { EXAMPLE_LABEL, SAMPLE } from '../lead-magnets/free-look/sample'
@@ -390,8 +390,8 @@ test('page clicks: logged with no subscriber for the page links only; anything e
   assert.equal(await resolveClick(deps, null, 'discord', null, null, 'free-look'), DISCORD_URL)
   assert.equal(await resolveClick(deps, null, 'rescue_form', null, null, 'free-look'), RESCUE_FORM_URL)
   assert.equal(await resolveClick(deps, null, 'self_audit', null, null, 'free-look'), SELF_AUDIT.url)
-  // Excel waitlist: falls back to the Discord invite until the URL is confirmed.
-  assert.equal(await resolveClick(deps, null, 'excel_waitlist', null, null, 'free-look'), DISCORD_URL)
+  // Excel waitlist: the confirmed URL (it falls back to the Discord invite only while the URL is null).
+  assert.equal(await resolveClick(deps, null, 'excel_waitlist', null, null, 'free-look'), EXCEL_WAITLIST_URL ?? DISCORD_URL)
   assert.deepEqual(
     db().clicks.map((c: Record<string, unknown>) => [c.lead_magnet, c.subscriber_id, c.step, c.link_key]),
     [

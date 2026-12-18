@@ -120,6 +120,7 @@ export function renderEmail(magnet: LeadMagnetConfig, content: EmailContent, ctx
   const unsub = unsubscribeUrl(ctx.token)
   const logo = resourcesUrl(SIGNATURE.logoPath)
   const hello = greeting(ctx.firstName)
+  const note = content.topNote
 
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="color-scheme" content="light only" /><title>${esc(content.subject)}</title></head>
@@ -130,7 +131,7 @@ export function renderEmail(magnet: LeadMagnetConfig, content: EmailContent, ctx
 <tr><td style="padding:0 4px 14px;font-family:'Courier New',monospace;font-size:13px;font-weight:700;letter-spacing:0.2em;color:#0C0C0C;">STACKD STUDIOS AI</td></tr>
 <tr><td style="background:#FFD84D;height:4px;line-height:4px;font-size:4px;border-radius:8px 8px 0 0;">&nbsp;</td></tr>
 <tr><td style="background:#FFFFFF;border:1px solid #E2DED8;border-top:0;border-radius:0 0 8px 8px;padding:32px 28px;">
-<p style="${P}">${esc(hello)}</p>
+${note ? `<p style="margin:0 0 20px;font-size:13px;line-height:1.5;color:#5C5A55;">${esc(note.text)} <a href="${esc(note.href)}" style="color:#3D3D3D;text-decoration:underline;">${esc(note.linkText)}</a></p>\n` : ''}<p style="${P}">${esc(hello)}</p>
 ${content.blocks.map((b) => blockHtml(b, ctx, allowed)).join('\n')}
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:12px;"><tr>
 <td style="vertical-align:top;padding-right:14px;"><img src="${esc(logo)}" width="56" height="56" alt="Stackd Studios AI" style="display:block;border:0;" /></td>
@@ -144,6 +145,7 @@ ${esc(SENDER_NAME)} · ${esc(MAILING_ADDRESS)}
 </table></td></tr></table></body></html>`
 
   const text = [
+    ...(note ? [`${note.text} ${note.linkText} (${note.href})`, ''] : []),
     hello,
     '',
     ...content.blocks.flatMap((b) => [blockText(b, ctx, allowed), '']),
