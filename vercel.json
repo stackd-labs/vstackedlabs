@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "crons": [
+    { "path": "/resources/api/cron/lead-magnet-emails", "schedule": "0 15 * * *" }
+  ]
+}
