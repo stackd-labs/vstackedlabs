@@ -8,7 +8,7 @@ import type { Block, EmailContent, LeadMagnetConfig } from './types'
  */
 export const SIGNATURE = {
   name: 'Chanel Hicks-Gray',
-  lines: ['AI Educator | Founder, Stackd Studios AI', 'Training · Consulting · Implementation', 'STACKD STUDIOS AI'],
+  lines: ['Developer | Founder, Stackd Studios AI', 'Build it. Fix it. Ship it.', 'STACKD STUDIOS AI'],
   // Small copy of the light-background icon (black S, yellow chevrons), served from this app at
   // stackdstudiosai.com/resources/email/... Email clients need a public URL.
   logoPath: '/email/stackd-icon-light-192.png',
